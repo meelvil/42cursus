@@ -1,17 +1,22 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   push_swap.h                                       :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: mbou-ani <mbou-ani@student.42.fr>         #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/11/19 12:30:29 by mbou-ani         #+#    #+#              */
-/*   Updated: 2026/11/23 11:05:53 by mbou-ani        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   push_swap.h                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mbou-ani <mbou-ani@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/19 12:30:29 by mbou-ani          #+#    #+#             */
+/*   Updated: 2026/12/01 14:12:36 by mbou-ani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
+
+# define SIMPLE "--simple"
+# define MEDIUM "--medium"
+# define COMPLEX "--complex"
+# define ADAPTIVE "--adaptive"
 
 typedef struct s_stacks
 {
