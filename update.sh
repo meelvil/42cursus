@@ -43,7 +43,7 @@ make_room() {
 	local rows row need files
 	rows=$(tput lines 2>/dev/null) || return 0
 	files=$(git status --porcelain 2>/dev/null | wc -l)
-	need=$((30 + files))
+	need=$((32 + files))
 	[ "$need" -lt "$rows" ] || return 0
 	printf '\e[6n' >/dev/tty 2>/dev/null || return 0
 	IFS='[;' read -rs -t 1 -d R _ row _ </dev/tty 2>/dev/null || return 0
@@ -146,8 +146,35 @@ info() { printf '    %s%s%s\n' "$D" "$1" "$R"; }
 # Show git's own output dimmed and indented under the current step.
 quiet() { "$@" 2>&1 | sed "s/^/    ${D}│ /;s/\$/${R}/"; }
 
-# Say clearly what went wrong if any command fails.
-trap 'status=$?; stop_glow; [ -t 1 ] && printf "\e[?25h"; [ $status -ne 0 ] && printf "\n  %s✘ Something went wrong (exit %s).%s Stopped at the step above.\n\n" "$RED$B" "$status" "$R"' EXIT
+# Keep the window open until Enter, with the key pulsing like the dots.
+wait_enter() {
+	[ -t 0 ] && [ -t 1 ] || return 0
+	if [ ${#GRADIENT[@]} -eq 0 ]; then
+		printf '  Press Enter to close'
+		read -r _ || true
+		return 0
+	fi
+	local heat=(51 45 39 33 63 99 63 33 39 45) f=0 rc
+	printf '\e[?25l'
+	while :; do
+		printf '\r  %sPress%s \e[1;7;38;5;%sm ⏎ ENTER %s %sto close%s' "$D" "$R" "${heat[f % 10]}" "$R" "$D" "$R"
+		rc=0
+		read -rs -t 0.09 _ || rc=$?
+		[ "$rc" -gt 128 ] || break    # above 128 = timed out, keep pulsing
+		f=$((f + 1))
+	done
+}
+
+# On exit: report any failure, then wait while the dots keep glowing.
+finish() {
+	local status=$?
+	[ "$status" -eq 0 ] || printf '\n  %s✘ Something went wrong (exit %s).%s Stopped at the step above.\n\n' "$RED$B" "$status" "$R"
+	wait_enter
+	stop_glow
+	if [ -t 1 ]; then printf '\e[?25h\n'; fi
+	exit "$status"
+}
+trap finish EXIT
 
 banner
 
