@@ -20,6 +20,46 @@ else
 	GRADIENT=()
 fi
 
+# Draw text at (row, col) of the banner just printed, then come back below it.
+# Rows 0-5 are the banner lines; the cursor sits on the line after row 5.
+at() { printf '\e[%dA\e[%dG%s\e[%dB\r' $((6 - $1)) "$2" "$3" $((6 - $1)); }
+
+# Three little dots after UPDATING: each one bursts in with sparks,
+# then all three glow in a warm pulse. Plain static dots without colour.
+dots() {
+	local cols=(75 77 79) c f
+	if [ ${#GRADIENT[@]} -eq 0 ]; then
+		for c in "${cols[@]}"; do at 4 "$c" "▄"; done
+		return
+	fi
+	local spark=$'\e[38;5;208m' ember=$'\e[38;5;196m'
+	printf '\e[?25l'
+	for c in "${cols[@]}"; do
+		at 4 "$c" "$B"$'\e[38;5;231m'"✸$R"                      # flash
+		sleep 0.05
+		at 4 "$c" "$B"$'\e[38;5;226m'"▄$R"                      # dot lands
+		at 3 $((c - 1)) "$spark·$R"; at 3 $((c + 1)) "$spark·$R"  # sparks fly
+		at 5 $((c - 1)) "$spark˙$R"; at 5 $((c + 1)) "$spark˙$R"
+		sleep 0.06
+		at 3 $((c - 1)) "$ember.$R"; at 3 $((c + 1)) "$ember.$R"  # embers fade
+		at 5 $((c - 1)) " ";         at 5 $((c + 1)) " "
+		sleep 0.05
+		at 3 $((c - 1)) " ";         at 3 $((c + 1)) " "
+	done
+	# Emissive pulse: a warm glow travelling across the dots, twice.
+	for f in 0 1 2 3 4 5 6 7; do
+		local i=0
+		for c in "${cols[@]}"; do
+			local heat=(226 220 214 208 214 220)
+			at 4 "$c" "$B"$'\e[38;5;'"${heat[$(((f + i) % 6))]}m▄$R"
+			i=$((i + 1))
+		done
+		sleep 0.07
+	done
+	for c in "${cols[@]}"; do at 4 "$c" "$B"$'\e[38;5;220m'"▄$R"; done
+	printf '\e[?25h'
+}
+
 banner() {
 	local lines=(
 		"██╗   ██╗ ██████╗  ██████╗   █████╗  ████████╗ ██╗ ███╗   ██╗  ██████╗"
@@ -30,7 +70,9 @@ banner() {
 		" ╚═════╝  ╚═╝      ╚═════╝  ╚═╝  ╚═╝    ╚═╝    ╚═╝ ╚═╝  ╚═══╝  ╚═════╝"
 	)
 	echo
-	if [ "$(tput cols 2>/dev/null || echo 80)" -ge 76 ]; then
+	local cols
+	cols=$(tput cols 2>/dev/null || echo 80)
+	if [ "$cols" -ge 76 ]; then
 		local i
 		for i in "${!lines[@]}"; do
 			if [ ${#GRADIENT[@]} -gt 0 ]; then
@@ -39,8 +81,9 @@ banner() {
 				printf '  %s\n' "${lines[$i]}"
 			fi
 		done
+		[ "$cols" -ge 80 ] && dots
 	else
-		printf '  %s%sUPDATING%s\n' "$B" "$CYN" "$R"
+		printf '  %s%sUPDATING%s%s...%s\n' "$B" "$CYN" "$R" "$YLW$B" "$R"
 	fi
 	printf '\n  %s%s  ·  %s%s\n\n' "$D" "$(git rev-parse --abbrev-ref HEAD)" "$(date '+%a %d %b, %H:%M')" "$R"
 }
@@ -53,7 +96,7 @@ info() { printf '    %s%s%s\n' "$D" "$1" "$R"; }
 quiet() { "$@" 2>&1 | sed "s/^/    ${D}│ /;s/\$/${R}/"; }
 
 # Say clearly what went wrong if any command fails.
-trap 'status=$?; [ $status -ne 0 ] && printf "\n  %s✘ Something went wrong (exit %s).%s Stopped at the step above.\n\n" "$RED$B" "$status" "$R"' EXIT
+trap 'status=$?; [ -t 1 ] && printf "\e[?25h"; [ $status -ne 0 ] && printf "\n  %s✘ Something went wrong (exit %s).%s Stopped at the step above.\n\n" "$RED$B" "$status" "$R"' EXIT
 
 banner
 
