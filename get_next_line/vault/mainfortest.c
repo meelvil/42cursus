@@ -6,12 +6,13 @@
 /*   By: mbou-ani <mbou-ani@student.42.fr>         #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/30 00:27:55 by mbou-ani         #+#    #+#              */
-/*   Updated: 2026/11/30 00:28:02 by mbou-ani        ###   ########.fr        */
+/*   Updated: 2026/12/01 13:43:17 by mbou-ani        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <fcntl.h>
 #include <stdio.h>
+#include "get_next_line.h"
 
 int	main(int argc, char *argv[])
 {
