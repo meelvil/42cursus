@@ -90,7 +90,9 @@ try {
   # --- 4. Push ---
   Write-Host
   step 'Pushing'
-  $ahead = [int](git rev-list --count '@{u}..HEAD')
+  # '@{u}' loses its braces in PowerShell 5.1, so ask for the upstream name instead
+  $up = git for-each-ref --format='%(upstream:short)' "refs/heads/$(git rev-parse --abbrev-ref HEAD)"
+  $ahead = if ($up) { [int](git rev-list --count "$up..HEAD") } else { 1 }  # no upstream yet: push sets it up
   if ($ahead -eq 0) {
     Write-Host "    ${D}nothing to push$R"
   } else {
