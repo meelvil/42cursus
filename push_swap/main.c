@@ -6,7 +6,7 @@
 /*   By: mbou-ani <mbou-ani@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 12:17:12 by mbou-ani          #+#    #+#             */
-/*   Updated: 2026/12/01 14:03:13 by mbou-ani         ###   ########.fr       */
+/*   Updated: 2026/12/02 12:31:12 by mbou-ani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ int	main(int argc, char *argv[])
 	if (argc < 2)
 		return (0);
 	if (!parsestacks(&s, argc, argv))
-		return (write(2, "Error\n", 6), 1);
+		return (write(2, "Error\n", 6), 0);
 	i = 0;
 	while (i < s.size_a)
 	{

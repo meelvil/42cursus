@@ -1,23 +1,32 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   pushstacks.c                                       :+:      :+:    :+:   */
+/*   rotastacks.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mbou-ani <mbou-ani@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/19 23:49:38 by mbou-ani          #+#    #+#             */
-/*   Updated: 2026/12/01 14:28:30 by mbou-ani         ###   ########.fr       */
+/*   Created: 2026/11/19 23:49:00 by mbou-ani          #+#    #+#             */
+/*   Updated: 2026/12/02 12:24:03 by mbou-ani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+#include <unistd.h>
 
-void	pa(t_stacks *s)
+void	ra(t_stacks *s)
 {
-	write(1, "pa/n", 3);
+	(void) s;
+	write(1, "ra/n", 3);
 }
 
-void	pb(t_stacks *s)
+void	rb(t_stacks *s)
 {
-	write(1, "pb/n", 3);
+	(void) s;
+	write(1, "rb/n", 3);
+}
+
+void	rr(t_stacks *s)
+{
+	(void) s;
+	write(1, "rr/n", 3);
 }
