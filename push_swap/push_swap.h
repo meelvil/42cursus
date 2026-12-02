@@ -6,7 +6,7 @@
 /*   By: mbou-ani <mbou-ani@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 12:30:29 by mbou-ani          #+#    #+#             */
-/*   Updated: 2026/12/01 14:12:36 by mbou-ani         ###   ########.fr       */
+/*   Updated: 2026/12/02 14:10:09 by mbou-ani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,8 +26,8 @@ typedef struct s_stacks
 	int	size_b;
 }	t_stacks;
 
-int		*parsestacks(t_stacks *s, int argc, char *argv[]);
-int		atoicheck(char *str, int *out);
+int		*parse_stacks(t_stacks *s, int argc, char *argv[]);
+void	errors(void);
 void	sa(t_stacks *s);
 void	sb(t_stacks *s);
 void	ss(t_stacks *s);

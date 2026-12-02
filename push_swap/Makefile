@@ -1,7 +1,7 @@
 CC = cc
 CFLAGS = -Wall -Wextra -Werror -MMD
 
-SOURCES = main.c parsestacks.c \
+SOURCES = main.c parsing.c errors.c \
 		actions/pushstacks.c actions/revrotastacks.c actions/rotastacks.c \
 		actions/swapstacks.c \
 		checks/atoicheck.c checks/disorder.c \
