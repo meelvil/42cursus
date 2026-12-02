@@ -1,10 +1,10 @@
 CC = cc
 CFLAGS = -Wall -Wextra -Werror -MMD
 
-SOURCES = main.c parsing.c errors.c \
+SOURCES = main.c errors.c \
 		actions/pushstacks.c actions/revrotastacks.c actions/rotastacks.c \
 		actions/swapstacks.c \
-		checks/atoicheck.c checks/disorder.c \
+		checks/parsing.c checks/disorder.c \
 
 OBJECTS = $(SOURCES:.c=.o)
 DEPS = $(SOURCES:.c=.d)

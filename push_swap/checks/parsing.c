@@ -6,7 +6,7 @@
 /*   By: mbou-ani <mbou-ani@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 12:25:24 by mbou-ani          #+#    #+#             */
-/*   Updated: 2026/12/02 14:09:44 by mbou-ani         ###   ########.fr       */
+/*   Updated: 2026/12/02 14:51:56 by mbou-ani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,7 +80,7 @@ int	*parse_stacks(t_stacks *s, int argc, char *argv[])
 	index = 1;
 	while (index < argc)
 	{
-		if (!atoicheck(argv[index], &s->a[index - 1]) || !doublecheck(s))
+		if (!atoi_check(argv[index], &s->a[index - 1]) || !double_check(s))
 			return (NULL);
 		index++;
 	}

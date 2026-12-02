@@ -6,7 +6,7 @@
 /*   By: mbou-ani <mbou-ani@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 23:49:38 by mbou-ani          #+#    #+#             */
-/*   Updated: 2026/12/02 12:23:48 by mbou-ani         ###   ########.fr       */
+/*   Updated: 2026/12/02 14:53:38 by mbou-ani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,11 +16,11 @@
 void	pa(t_stacks *s)
 {
 	(void) s;
-	write(1, "pa/n", 3);
+	write(1, "pa\n", 3);
 }
 
 void	pb(t_stacks *s)
 {
 	(void) s;
-	write(1, "pb/n", 3);
+	write(1, "pb\n", 3);
 }
