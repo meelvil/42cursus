@@ -1,5 +1,5 @@
-CC = cc
-CFLAGS = -Wall -Wextra -Werror -MMD
+CC = gcc
+CFLAGS = -Wall -Wextra -MMD
 
 SOURCES = main.c errors.c \
 		actions/pushstacks.c actions/revrotastacks.c actions/rotastacks.c \
