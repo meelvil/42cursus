@@ -1,5 +1,5 @@
-CC = gcc
-CFLAGS = -Wall -Wextra -MMD
+CC = cc
+CFLAGS = -Wall -Wextra -Werror -MMD
 
 SOURCES = main.c errors.c \
 		actions/pushstacks.c actions/revrotastacks.c actions/rotastacks.c \
@@ -15,7 +15,7 @@ HEADER = -I .
 
 all: $(NAME)
 
-%.o: %.c push_swap.h Makefile
+%.o: %.c includes/push_swap.h includes/ft_printf.h
 	$(CC) $(CFLAGS) $(HEADER) -c $< -o $@
 
 $(NAME): $(OBJECTS)

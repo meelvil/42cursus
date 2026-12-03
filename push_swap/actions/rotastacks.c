@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   rotastacks.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mbou-ani <mbou-ani@student.42.fr>          +#+  +:+       +#+        */
+/*   By: edolemai <edolemai@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 23:49:00 by mbou-ani          #+#    #+#             */
-/*   Updated: 2026/12/02 14:53:19 by mbou-ani         ###   ########.fr       */
+/*   Updated: 2026/12/03 08:08:53 by edolemai         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "includes/push_swap.h"
 #include <unistd.h>
 
 void	ra(t_stacks *s)

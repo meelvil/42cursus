@@ -3,16 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mbou-ani <mbou-ani@student.42.fr>          +#+  +:+       +#+        */
+/*   By: edolemai <edolemai@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 12:17:12 by mbou-ani          #+#    #+#             */
-/*   Updated: 2026/12/02 14:50:49 by mbou-ani         ###   ########.fr       */
+/*   Updated: 2026/12/03 08:10:40 by edolemai         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdio.h>
 #include <unistd.h>
-#include "push_swap.h"
+#include "includes/push_swap.h"
+#include "includes/ft_printf.h"
 
 int	main(int argc, char *argv[])
 {
@@ -28,7 +29,7 @@ int	main(int argc, char *argv[])
 	sa(&s);
 	while (i < s.size_a)
 	{
-		printf("%d\n", s.a[i]);
+		ft_printf("%d\n", s.a[i]);
 		i++;
 	}
 	return (0);

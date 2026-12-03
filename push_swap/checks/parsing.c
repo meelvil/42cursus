@@ -3,15 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   parsing.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mbou-ani <mbou-ani@student.42.fr>          +#+  +:+       +#+        */
+/*   By: edolemai <edolemai@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 12:25:24 by mbou-ani          #+#    #+#             */
-/*   Updated: 2026/12/02 14:51:56 by mbou-ani         ###   ########.fr       */
+/*   Updated: 2026/12/03 08:09:43 by edolemai         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdlib.h>
-#include "push_swap.h"
+#include "includes/push_swap.h"
 
 static int	atoi_check(char *str, int *out)
 {
