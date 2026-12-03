@@ -23,7 +23,9 @@ This repository gathers my work as I go through it. I've just started, so expect
 | Project | Description | Status | Grade |
 | :--- | :--- | :---: | :---: |
 | [**libft**](./libft) | My own C library: re-implementation of standard `libc` functions plus extra utilities and linked-list helpers. | ✅ Done | 100/100 |
-| [**ft_printf**](./ft_printf) | Re-implementation of the `printf` function, using variadic arguments (no bonus yet). | ✅ Done | ⏳ Not evaluated yet |
+| [**ft_printf**](./ft_printf) | Re-implementation of the `printf` function, using variadic arguments (no bonus yet). | ✅ Done | ✅ Passed |
+| [**get_next_line**](./get_next_line) | Function that reads a file descriptor line by line, using static variables and a dynamic buffer. | ⏳ Awaiting evaluation | ⏳ Not evaluated yet |
+| [**push_swap**](./push_swap) | Sorting algorithm project: sort a stack of integers with a limited set of operations, using as few moves as possible. | 🚧 In development | — |
 
 > More projects will be added as I progress through the cursus.
 
