@@ -9,7 +9,7 @@
 <br>
 
 ![School](https://img.shields.io/badge/school-42-000000?style=flat-square&logo=42&logoColor=white)
-![Language](https://img.shields.io/badge/language-C-00599C?style=flat-square&logo=c&logoColor=white)
+![Language](https://img.shields.io/badge/language-C%20%C2%B7%20Python-00599C?style=flat-square&logo=c&logoColor=white)
 ![Norm](https://img.shields.io/badge/norminette-passing-2ea44f?style=flat-square)
 ![Status](https://img.shields.io/badge/status-in%20progress-f59e0b?style=flat-square)
 
@@ -39,6 +39,7 @@ This repository gathers my work as I go through it. I've just started, so it wil
 | 🖨️ | [**ft_printf**](./ft_printf) | Re-implementation of `printf` using variadic arguments *(no bonus yet)*. | ✅ Done | **100/100** |
 | 📄 | [**get_next_line**](./get_next_line) | Reads a file descriptor line by line, using static variables and a dynamic buffer. | ⏳ Awaiting evaluation | — |
 | 🔀 | [**push_swap**](./push_swap) | Sort a stack of integers with a limited set of operations, in as few moves as possible. | 🚧 In development | — |
+| 🐍 | [**Python Module 00**](./Python%20Module%2000) | First steps in Python: variables, functions, loops and recursion through small garden-themed exercises (`ex0`–`ex7`). | 🚧 In development | — |
 
 > [!NOTE]
 > More projects will be added as I progress through the cursus.
