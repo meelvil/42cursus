@@ -1,46 +1,78 @@
 <div align="center">
 
+<br>
+
 # 42cursus
 
-**My journey through the 42 curriculum — one project at a time.**
+<sub>M Y &nbsp; J O U R N E Y &nbsp; T H R O U G H &nbsp; T H E &nbsp; 4 2 &nbsp; C U R R I C U L U M</sub>
 
-![School](https://img.shields.io/badge/school-42-000000?style=for-the-badge&logo=42&logoColor=white)
-![Language](https://img.shields.io/badge/language-C-00599C?style=for-the-badge&logo=c&logoColor=white)
-![Status](https://img.shields.io/badge/status-in%20progress-orange?style=for-the-badge)
+<br>
+
+![School](https://img.shields.io/badge/school-42-000000?style=flat-square&logo=42&logoColor=white)
+![Language](https://img.shields.io/badge/language-C-00599C?style=flat-square&logo=c&logoColor=white)
+![Norm](https://img.shields.io/badge/norminette-passing-2ea44f?style=flat-square)
+![Status](https://img.shields.io/badge/status-in%20progress-f59e0b?style=flat-square)
+
+<br>
+
+[About](#-about) · [Projects](#-projects) · [Skills](#-skills) · [Usage](#-usage) · [Author](#-author)
 
 </div>
 
----
+<br>
 
-## 📖 About
+## ✦ About
 
-[**42**](https://42.fr) is a peer-to-peer programming school: no teachers, no lectures. Students learn by building projects, reading documentation, and reviewing each other's code. The curriculum starts with C and the fundamentals of how computers actually work, then moves on to systems programming, algorithms, graphics, networking and beyond.
+[**42**](https://42.fr) is a peer-to-peer programming school: no teachers, no lectures. You learn by building projects, reading documentation and reviewing each other's code.
 
-This repository gathers my work as I go through it. I've just started, so expect it to grow over time.
+The curriculum starts with **C** and the fundamentals of how computers really work, then moves on to systems programming, algorithms, graphics, networking and beyond.
 
-## 🗂️ Projects
+This repository gathers my work as I go through it. I've just started, so it will grow over time.
 
-| Project | Description | Status | Grade |
-| :--- | :--- | :---: | :---: |
-| [**libft**](./libft) | My own C library: re-implementation of standard `libc` functions plus extra utilities and linked-list helpers. | ✅ Done | 100/100 |
-| [**ft_printf**](./ft_printf) | Re-implementation of the `printf` function, using variadic arguments (no bonus yet). | ✅ Done | ✅ Passed |
-| [**get_next_line**](./get_next_line) | Function that reads a file descriptor line by line, using static variables and a dynamic buffer. | ⏳ Awaiting evaluation | ⏳ Not evaluated yet |
-| [**push_swap**](./push_swap) | Sorting algorithm project: sort a stack of integers with a limited set of operations, using as few moves as possible. | 🚧 In development | — |
+<br>
 
+## ✦ Projects
+
+| | Project | Description | Status | Grade |
+| :---: | :--- | :--- | :---: | :---: |
+| 📚 | [**libft**](./libft) | My own C library: re-implementation of standard `libc` functions, plus extra utilities and linked-list helpers. | ✅ Done | **100/100** |
+| 🖨️ | [**ft_printf**](./ft_printf) | Re-implementation of `printf` using variadic arguments *(no bonus yet)*. | ✅ Done | **100/100** |
+| 📄 | [**get_next_line**](./get_next_line) | Reads a file descriptor line by line, using static variables and a dynamic buffer. | ⏳ Awaiting evaluation | — |
+| 🔀 | [**push_swap**](./push_swap) | Sort a stack of integers with a limited set of operations, in as few moves as possible. | 🚧 In development | — |
+
+> [!NOTE]
 > More projects will be added as I progress through the cursus.
 
-## 🛠️ Skills I'm building
+<br>
 
-- Low-level C programming and memory management (`malloc`, `free`, pointers)
-- Writing clean code that follows the **Norm** (42's strict style guide)
-- Building with `Makefile`s and static libraries
+## ✦ Skills
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+
+**🧠 Fundamentals**
+- Low-level C and memory management (`malloc`, `free`, pointers)
 - Variadic functions (`stdarg`) and recursion
+- Clean code following the **Norm**, 42's strict style guide
+
+  </td>
+    <td width="50%" valign="top">
+
+**🔧 Tooling**
+- Building with `Makefile`s and static libraries
 - Debugging with `valgrind` and `gdb`
 - Peer evaluation and collaborative learning
 
-## 🚀 Usage
+  </td>
+  </tr>
+</table>
 
-Each project lives in its own folder and has its own `Makefile` and README.
+<br>
+
+## ✦ Usage
+
+Each project lives in its own folder, with its own `Makefile` and README.
 
 ```bash
 git clone https://github.com/meelvl/42cursus.git
@@ -48,9 +80,13 @@ cd 42cursus/libft
 make
 ```
 
-## 👤 Author
+<br>
 
-**mbou-ani** — 42 student
+## ✦ Author
+
+**mbou-ani**, 42 student
+
+<br>
 
 ---
 
