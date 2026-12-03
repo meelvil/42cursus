@@ -52,6 +52,8 @@ The project is delivered with every *.c* file uncompiled and the *.h* file. The 
 
 To use the function in your own program, include the header and link the archive :
 
+TXT File :
+
 ```c
 #include "get_next_line.h"
 #include <fcntl.h>
@@ -82,6 +84,25 @@ int	main(int argc, char *argv[])
 	return (0);
 }
 ```
+STDIN : 
+
+```c
+#include "get_next_line.h"
+#include <stdio.h>
+
+int	main(void)
+{
+	char	*line;
+
+	while ((line = get_next_line(0)))
+	{
+		printf("%s", line);
+		free(line);
+	}
+	return (0);
+}
+```
+
 
 ```bash
 cc -Wall -Wextra -Werror *.c -o test
