@@ -6,7 +6,7 @@
 /*   By: mbou-ani <mbou-ani@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 12:30:29 by mbou-ani          #+#    #+#             */
-/*   Updated: 2026/12/02 14:10:09 by mbou-ani         ###   ########.fr       */
+/*   Updated: 2026/12/07 15:59:54 by mbou-ani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,17 +17,42 @@
 # define MEDIUM "--medium"
 # define COMPLEX "--complex"
 # define ADAPTIVE "--adaptive"
+# define BENCH "--bench"
+
+typedef enum operation
+{
+	OP_SA,
+	OP_SB,
+	OP_SS,
+	OP_PA,
+	OP_PB,
+	OP_RA,
+	OP_RB,
+	OP_RR,
+	OP_RRA,
+	OP_RRB,
+	OP_RRR,
+	OP_TOTAL
+}	t_op;
 
 typedef struct s_stacks
 {
-	int	*a;
-	int	*b;
+	int	a[4096];
+	int	b[4096];
 	int	size_a;
 	int	size_b;
+	int	ops[OP_TOTAL];
 }	t_stacks;
 
+void	bubble_sort(t_stacks *s);
 int		*parse_stacks(t_stacks *s, int argc, char *argv[]);
+int		parse_flags(int argc, char *argv[], char **model);
+int		is_flag(char *argument);
+float	compute_disorder(t_stacks *s);
+char	*is_known_model(char *model, float disorder);
 void	errors(void);
+void	shift_left(int *stack, int size);
+void	shift_right(int *stack, int size);
 void	sa(t_stacks *s);
 void	sb(t_stacks *s);
 void	ss(t_stacks *s);
@@ -39,5 +64,7 @@ void	rr(t_stacks *s);
 void	rra(t_stacks *s);
 void	rrb(t_stacks *s);
 void	rrr(t_stacks *s);
+void	put_op(t_stacks *s, t_op operation, char *name);
+int		calc_op(t_stacks *s);
 
 #endif

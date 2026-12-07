@@ -1,15 +1,16 @@
 CC = cc
 CFLAGS = -Wall -Wextra -Werror -MMD
 
-SOURCES = main.c errors.c \
+SOURCES = src/main.c src/errors.c \
 		actions/pushstacks.c actions/revrotastacks.c actions/rotastacks.c \
-		actions/swapstacks.c \
-		checks/parsing.c checks/disorder.c \
+		actions/swapstacks.c actions/utils.c \
+		checks/stacks.c checks/disorder.c checks/flags.c \
+		algos/bubble_sort.c algos/chunk.c algos/radix.c \
 
 OBJECTS = $(SOURCES:.c=.o)
 DEPS = $(SOURCES:.c=.d)
 
-NAME = push_swap.a
+NAME = push_swap
 
 HEADER = -I .
 
@@ -19,7 +20,7 @@ all: $(NAME)
 	$(CC) $(CFLAGS) $(HEADER) -c $< -o $@
 
 $(NAME): $(OBJECTS)
-	ar rcs $@ $^
+	$(CC) $(CFLAGS) $(OBJECTS) libftprintf.a -o $@
 
 clean:
 	rm -f $(OBJECTS) $(DEPS)

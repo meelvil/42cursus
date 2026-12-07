@@ -3,38 +3,38 @@
 /*                                                        :::      ::::::::   */
 /*   swapstacks.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: edolemai <edolemai@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: mbou-ani <mbou-ani@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 23:45:13 by mbou-ani          #+#    #+#             */
-/*   Updated: 2026/12/03 08:09:06 by edolemai         ###   ########lyon.fr   */
+/*   Updated: 2026/12/07 14:24:08 by mbou-ani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "includes/push_swap.h"
-#include <unistd.h>
-
-// swaps a[0] and a[1] if size_a >= 2, then writes "sa\n"
+#include "../includes/ft_printf.h"
+#include "../includes/push_swap.h"
 
 void	sa(t_stacks *s)
 {
 	int	temp;
 
+	if (s->size_a <= 1)
+		return ;
 	temp = s->a[0];
 	s->a[0] = s->a[1];
 	s->a[1] = temp;
-	write(1, "sa\n", 3);
+	put_op(s, OP_SA, "sa");
 }
-
-// swaps b[0] and b[1] if size_b >= 2, then writes "sb\n"
 
 void	sb(t_stacks *s)
 {
 	int	temp;
 
+	if (s->size_b <= 1)
+		return ;
 	temp = s->b[0];
 	s->b[0] = s->b[1];
 	s->b[1] = temp;
-	write(1, "sb\n", 3);
+	put_op(s, OP_SB, "sb");
 }
 
 void	ss(t_stacks *s)
@@ -42,11 +42,17 @@ void	ss(t_stacks *s)
 	int	tempa;
 	int	tempb;
 
-	tempa = s->a[0];
-	s->a[0] = s->a[1];
-	s->a[1] = tempa;
-	tempb = s->b[0];
-	s->b[0] = s->b[1];
-	s->b[1] = tempb;
-	write(1, "ss\n", 3);
+	if (s->size_a > 1)
+	{
+		tempa = s->a[0];
+		s->a[0] = s->a[1];
+		s->a[1] = tempa;
+	}
+	if (s->size_b > 1)
+	{
+		tempb = s->b[0];
+		s->b[0] = s->b[1];
+		s->b[1] = tempb;
+	}
+	put_op(s, OP_SS, "ss");
 }
