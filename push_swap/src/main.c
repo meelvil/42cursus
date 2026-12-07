@@ -6,7 +6,7 @@
 /*   By: mbou-ani <mbou-ani@student.42.fr>         #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/19 12:17:12 by mbou-ani         #+#    #+#              */
-/*   Updated: 2026/12/07 18:57:08 by mbou-ani        ###   ########.fr        */
+/*   Updated: 2026/12/07 19:30:22 by mbou-ani        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,8 +33,7 @@ int	main(int argc, char *argv[])
 		printf("Disorder : %f\n", disorder);
 		model = is_known_model(model, disorder);
 		ft_printf("Model chosen : %s\n", model);
-		i = 0;
-		bubble_sort(&s);
+		dispatcher(&s, model);
 		ft_printf("Operation : %d\n", calc_op(&s));
 	}
 	while (i < s.size_a)

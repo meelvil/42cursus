@@ -29,13 +29,11 @@
 ## Instructions
 
 ```sh
-make
+make            # sous Windows : make CC=gcc
 ./push_swap [--simple | --medium | --complex | --adaptive] 3 1 2
 ```
 
 `--adaptive` est la stratégie par défaut. Une entrée invalide (non entier, hors des bornes d'un `int`, doublon, flag inconnu) affiche `Error` sur la sortie d'erreur. La limite est de 4096 nombres.
-
-> ⚠️ `make` échoue pour l'instant : le Makefile cherche `algos/chunk.c` et `algos/radix.c`, les fichiers s'appellent `chunk_sort.c` et `radix_sort.c`.
 
 ## Avancement
 
@@ -49,7 +47,7 @@ make
 - [ ] Appel de l'algorithme choisi (le tri simple est toujours utilisé)
 - [ ] Mode `--bench` (le flag renvoie `Error` actuellement)
 - [ ] Sortie conforme : retirer les affichages de debug (désordre, stratégie, total, pile finale)
-- [ ] Makefile : corriger les noms de fichiers et compiler `ft_printf` depuis ses sources
+- [x] Makefile : compile `ft_printf` depuis ses sources
 - [ ] Norme et benchmarks
 
 ## Algorithmes

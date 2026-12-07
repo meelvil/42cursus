@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   push_swap.h                                        :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: mbou-ani <mbou-ani@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/19 12:30:29 by mbou-ani          #+#    #+#             */
-/*   Updated: 2026/12/07 15:59:54 by mbou-ani         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   push_swap.h                                       :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: mbou-ani <mbou-ani@student.42.fr>         #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/11/19 12:30:29 by mbou-ani         #+#    #+#              */
+/*   Updated: 2026/12/07 19:30:00 by mbou-ani        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,11 +48,13 @@ void	bubble_sort(t_stacks *s);
 int		*parse_stacks(t_stacks *s, int argc, char *argv[]);
 int		parse_flags(int argc, char *argv[], char **model);
 int		is_flag(char *argument);
+int		ft_strcmp(char *s1, char *s2);
 float	compute_disorder(t_stacks *s);
 char	*is_known_model(char *model, float disorder);
 void	errors(void);
 void	shift_left(int *stack, int size);
 void	shift_right(int *stack, int size);
+void	dispatcher(t_stacks *s, char *model);
 void	sa(t_stacks *s);
 void	sb(t_stacks *s);
 void	ss(t_stacks *s);
