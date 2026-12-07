@@ -1,19 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   main.c                                             :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: mbou-ani <mbou-ani@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/19 12:17:12 by mbou-ani          #+#    #+#             */
-/*   Updated: 2026/12/07 15:59:43 by mbou-ani         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   main.c                                            :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: mbou-ani <mbou-ani@student.42.fr>         #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/11/19 12:17:12 by mbou-ani         #+#    #+#              */
+/*   Updated: 2026/12/07 18:57:08 by mbou-ani        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "includes/ft_printf.h"
 #include "includes/push_swap.h"
 #include <stdio.h>
-#include <unistd.h>
 
 int	main(int argc, char *argv[])
 {

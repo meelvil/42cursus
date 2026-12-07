@@ -1,16 +1,15 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   bubble_sort.c                                      :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: edolemai <edolemai@student.42lyon.fr>      +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/07 13:04:04 by edolemai          #+#    #+#             */
-/*   Updated: 2026/12/07 16:42:02 by edolemai         ###   ########lyon.fr   */
+/*                                                       :::      ::::::::    */
+/*   bubble_sort.c                                     :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: mbou-ani <mbou-ani@student.42.fr>         #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/12/07 13:04:04 by mbou-ani         #+#    #+#              */
+/*   Updated: 2026/12/07 18:56:13 by mbou-ani        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../includes/ft_printf.h"
 #include "../includes/push_swap.h"
 
 static int	findmin(t_stacks *s)
@@ -57,13 +56,9 @@ void	bubble_sort(t_stacks *s)
 	{
 		put_on_top(s, findmin(s));
 		if (compute_disorder(s) > 0.0)
-		{
 			pb(s);
-		}
 		i++;
 	}
 	while (s->size_b > 0)
-	{
 		pa(s);
-	}
 }

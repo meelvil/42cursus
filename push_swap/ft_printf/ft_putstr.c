@@ -1,16 +1,31 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   chunk.c                                            :+:      :+:    :+:   */
+/*   ft_putstr.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: edolemai <edolemai@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: mbou-ani <mbou-ani@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/07 13:43:25 by edolemai          #+#    #+#             */
-/*   Updated: 2026/12/07 13:43:35 by edolemai         ###   ########lyon.fr   */
+/*   Created: 2026/11/16 14:47:42 by mbou-ani          #+#    #+#             */
+/*   Updated: 2026/12/02 14:24:26 by mbou-ani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-void	chunk()
+#include <unistd.h>
+
+static int	ft_strlen(char *s)
 {
-	
+	int	i;
+
+	i = 0;
+	while (s[i])
+		i++;
+	return (i);
+}
+
+int	ft_putstr(char *s)
+{
+	if (!s)
+		return (write(1, "(null)", 6));
+	else
+		return (write(1, s, ft_strlen(s)));
 }
