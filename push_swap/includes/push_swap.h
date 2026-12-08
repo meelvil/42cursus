@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   push_swap.h                                       :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: mbou-ani <mbou-ani@student.42.fr>         #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/11/19 12:30:29 by mbou-ani         #+#    #+#              */
-/*   Updated: 2026/12/07 19:30:00 by mbou-ani        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   push_swap.h                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mbou-ani <mbou-ani@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/19 12:30:29 by mbou-ani          #+#    #+#             */
+/*   Updated: 2026/12/08 13:43:14 by mbou-ani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,6 +45,8 @@ typedef struct s_stacks
 }	t_stacks;
 
 void	bubble_sort(t_stacks *s);
+void	radix_sort(t_stacks *s);
+void	index_ranking(t_stacks *s);
 int		*parse_stacks(t_stacks *s, int argc, char *argv[]);
 int		parse_flags(int argc, char *argv[], char **model);
 int		is_flag(char *argument);
