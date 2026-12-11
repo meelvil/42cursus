@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main_checker.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: edolemai <edolemai@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: mbou-ani <mbou-ani@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/10 10:51:58 by edolemai          #+#    #+#             */
-/*   Updated: 2026/12/10 14:43:46 by edolemai         ###   ########lyon.fr   */
+/*   Created: 2026/12/10 10:51:58 by mbou-ani          #+#    #+#             */
+/*   Updated: 2026/12/11 11:35:17 by mbou-ani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,8 +16,8 @@
 
 int	main(int argc, char **argv)
 {
-	t_stacks s;
-	char *instructions;
+	t_stacks	s;
+	char		*instructions;
 
 	if (!parse_stacks(&s, argc, argv) || s.size_a == 0)
 		return (0);

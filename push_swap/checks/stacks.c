@@ -6,7 +6,7 @@
 /*   By: mbou-ani <mbou-ani@student.42.fr>         #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/19 12:25:24 by mbou-ani         #+#    #+#              */
-/*   Updated: 2026/12/07 18:56:58 by mbou-ani        ###   ########.fr        */
+/*   Updated: 2026/12/11 14:48:03 by mbou-ani        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,9 +27,9 @@ static int	atoi_check(char *str, int *out)
 		if (str[i++] == '-')
 			sign = sign * -1;
 	}
-	if (!str[i])
+	if (!str[i] || str[i] == ' ')
 		return (errors(), 0);
-	while (str[i])
+	while (str[i] && str[i] != ' ')
 	{
 		if ((str[i] < '0' || str[i] > '9'))
 			return (errors(), 0);
@@ -62,6 +62,28 @@ static int	double_check(t_stacks *s)
 	return (1);
 }
 
+static int	parse_arg(t_stacks *s, char *arg)
+{
+	int	i;
+
+	i = 0;
+	while (arg[i])
+	{
+		while (arg[i] == ' ')
+			i++;
+		if (!arg[i])
+			break ;
+		if (s->size_a >= 4096)
+			return (errors(), 0);
+		if (!atoi_check(arg + i, &s->a[s->size_a]))
+			return (0);
+		s->size_a++;
+		while (arg[i] && arg[i] != ' ')
+			i++;
+	}
+	return (1);
+}
+
 int	*parse_stacks(t_stacks *s, int argc, char *argv[])
 {
 	int	index;
@@ -70,22 +92,17 @@ int	*parse_stacks(t_stacks *s, int argc, char *argv[])
 	i = 0;
 	while (i < OP_TOTAL)
 		s->ops[i++] = 0;
+	s->quiet = 0;
 	s->size_a = 0;
 	s->size_b = 0;
 	index = 1;
 	while (index < argc)
 	{
-		if (!is_flag(argv[index]))
-		{
-			if (s->size_a >= 4096)
-				return (errors(), NULL);
-			if (!atoi_check(argv[index], &s->a[s->size_a]))
-				return (NULL);
-			s->size_a++;
-		}
+		if (!is_flag(argv[index]) && !parse_arg(s, argv[index]))
+			return (NULL);
 		index++;
 	}
 	if (!double_check(s))
-		return (NULL);
+		return (0);
 	return (s->a);
 }

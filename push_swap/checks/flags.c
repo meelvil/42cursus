@@ -1,30 +1,21 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   flags.c                                           :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: mbou-ani <mbou-ani@student.42.fr>         #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/12/07 08:59:57 by mbou-ani         #+#    #+#              */
-/*   Updated: 2026/12/07 19:32:39 by mbou-ani        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   flags.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mbou-ani <mbou-ani@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/07 08:59:57 by mbou-ani          #+#    #+#             */
+/*   Updated: 2026/12/11 14:58:03 by mbou-ani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/push_swap.h"
 #include <stdlib.h>
 
-int	ft_strcmp(char *s1, char *s2)
+int	is_flag(char *argument)
 {
-	int	i;
-
-	i = 0;
-	while (s1[i] && s2[i])
-	{
-		if (s1[i] != s2[i])
-			return (s1[i] - s2[i]);
-		i++;
-	}
-	return (s1[i] - s2[i]);
+	return (argument[0] == '-' && argument[1] == '-');
 }
 
 char	*is_known_model(char *model, float disorder)
@@ -44,33 +35,54 @@ char	*is_known_model(char *model, float disorder)
 		else
 			return (COMPLEX);
 	}
+	else if (ft_strcmp(model, "--bench") == 0)
+		return (BENCH);
 	else
 		return (NULL);
 }
 
-int	is_flag(char *argument)
+char	*strategy_name(char *flag)
 {
-	return (argument[0] == '-' && argument[1] == '-');
+	if (ft_strcmp(flag, SIMPLE) == 0)
+		return ("Simple");
+	if (ft_strcmp(flag, MEDIUM) == 0)
+		return ("Medium");
+	if (ft_strcmp(flag, COMPLEX) == 0)
+		return ("Complex");
+	return ("Adaptive");
 }
 
-int	parse_flags(int argc, char *argv[], char **model)
+static int	set_flag(char *flag, char **model, int *bench, int *strategies)
+{
+	if (!is_known_model(flag, 0.0))
+		return (errors(), 0);
+	if (ft_strcmp(flag, BENCH) == 0)
+	{
+		if (*bench)
+			return (errors(), 0);
+		*bench = 1;
+	}
+	else
+	{
+		if ((*strategies)++ > 0)
+			return (errors(), 0);
+		*model = flag;
+	}
+	return (1);
+}
+
+int	parse_flags(int argc, char *argv[], char **model, int *bench)
 {
 	int	i;
-	int	found;
+	int	strategies;
 
 	i = 1;
-	found = 0;
+	strategies = 0;
 	while (i < argc)
 	{
-		if (is_flag(argv[i]))
-		{
-			if (found)
-				return (errors(), 0);
-			found = 1;
-			if (!is_known_model(argv[i], 0))
-				return (errors(), 0);
-			*model = argv[i];
-		}
+		if (is_flag(argv[i])
+			&& !set_flag(argv[i], model, bench, &strategies))
+			return (0);
 		i++;
 	}
 	return (1);

@@ -6,13 +6,13 @@
 /*   By: mbou-ani <mbou-ani@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 13:43:25 by mbou-ani          #+#    #+#             */
-/*   Updated: 2026/12/10 15:24:50 by mbou-ani         ###   ########.fr       */
+/*   Updated: 2026/12/11 12:54:55 by mbou-ani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/push_swap.h"
 
-static void	put_on_top(t_stacks *s, int index)
+static void	put_on_top(t_stacks *s, int index, int bench)
 {
 	int	count;
 
@@ -26,12 +26,12 @@ static void	put_on_top(t_stacks *s, int index)
 		count = s->size_b - index;
 		{
 			while (count-- > 0)
-				rrb(s, 1);
+				rrb(s, bench);
 		}
 	}
 }
 
-static void	decreasing_sort(t_stacks *s, int chunk_size)
+static void	decreasing_sort(t_stacks *s, int chunk_size, int bench)
 {
 	int	start;
 	int	end;
@@ -45,9 +45,9 @@ static void	decreasing_sort(t_stacks *s, int chunk_size)
 		while (remaining > 0 && s->size_a > 0)
 		{
 			if (s->a[0] >= start && s->a[0] <= end)
-				pb(s, 1);
+				pb(s, bench);
 			else
-				ra(s, 1);
+				ra(s, bench);
 			remaining--;
 		}
 		start += chunk_size;
@@ -69,20 +69,20 @@ static int	find_index(t_stacks *s, int target)
 	return (-1);
 }
 
-static void	creasing_sort(t_stacks *s)
+static void	creasing_sort(t_stacks *s, int bench)
 {
 	int	target;
 
 	target = s->size_b - 1;
 	while (s->size_b > 0)
 	{
-		put_on_top(s, find_index(s, target));
+		put_on_top(s, find_index(s, target), bench);
 		target--;
-		pa(s, 1);
+		pa(s, bench);
 	}
 }
 
-void	chunk_sort(t_stacks *s)
+void	chunk_sort(t_stacks *s, int bench)
 {
 	int	chunk_count;
 	int	chunk_size;
@@ -92,6 +92,6 @@ void	chunk_sort(t_stacks *s)
 		chunk_count++;
 	chunk_size = (s->size_a + chunk_count - 1) / chunk_count;
 	index_ranking(s);
-	decreasing_sort(s, chunk_size);
-	creasing_sort(s);
+	decreasing_sort(s, chunk_size, bench);
+	creasing_sort(s, bench);
 }
