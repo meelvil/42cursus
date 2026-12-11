@@ -6,46 +6,40 @@
 /*   By: mbou-ani <mbou-ani@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 13:43:40 by mbou-ani          #+#    #+#             */
-/*   Updated: 2026/12/08 13:43:18 by mbou-ani         ###   ########.fr       */
+/*   Updated: 2026/12/10 15:38:30 by mbou-ani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/push_swap.h"
 
-static void	sort_by_digits(t_stacks *s, int div)
+static void	sort_by_bit(t_stacks *s, int bit)
 {
-	int	digit;
 	int	remaining;
 
-	digit = 0;
-	while (digit < 10)
+	remaining = s->size_a;
+	while (remaining > 0)
 	{
-		remaining = s->size_a;
-		while (remaining > 0)
-		{
-			if ((s->a[0] / div) % 10 == digit)
-				pb(s);
-			else
-				ra(s);
-			remaining--;
-		}
-		digit++;
+		if (((s->a[0] >> bit) & 1) == 0)
+			pb(s, 1);
+		else
+			ra(s, 1);
+		remaining--;
 	}
 	while (s->size_b > 0)
-		pa(s);
+		pa(s, 1);
 }
 
 void	radix_sort(t_stacks *s)
 {
 	int	max;
-	int	div;
+	int	bit;
 
 	index_ranking(s);
-	div = 1;
+	bit = 0;
 	max = s->size_a - 1;
-	while (max / div > 0)
+	while ((max >> bit) > 0)
 	{
-		sort_by_digits(s, div);
-		div *= 10;
+		sort_by_bit(s, bit);
+		bit++;
 	}
 }

@@ -1,15 +1,97 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   chunk_sort.c                                      :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: mbou-ani <mbou-ani@student.42.fr>         #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/12/07 13:43:25 by mbou-ani         #+#    #+#              */
-/*   Updated: 2026/12/07 18:58:08 by mbou-ani        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   chunk_sort.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mbou-ani <mbou-ani@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/07 13:43:25 by mbou-ani          #+#    #+#             */
+/*   Updated: 2026/12/10 15:24:50 by mbou-ani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-void	chunk_sort(void)
+#include "../includes/push_swap.h"
+
+static void	put_on_top(t_stacks *s, int index)
 {
+	int	count;
+
+	if (index <= s->size_b / 2)
+	{
+		while (index-- > 0)
+			rb(s, 1);
+	}
+	else
+	{
+		count = s->size_b - index;
+		{
+			while (count-- > 0)
+				rrb(s, 1);
+		}
+	}
+}
+
+static void	decreasing_sort(t_stacks *s, int chunk_size)
+{
+	int	start;
+	int	end;
+	int	remaining;
+
+	start = 0;
+	end = chunk_size - 1;
+	while (s->size_a > 0)
+	{
+		remaining = s->size_a;
+		while (remaining > 0 && s->size_a > 0)
+		{
+			if (s->a[0] >= start && s->a[0] <= end)
+				pb(s, 1);
+			else
+				ra(s, 1);
+			remaining--;
+		}
+		start += chunk_size;
+		end += chunk_size;
+	}
+}
+
+static int	find_index(t_stacks *s, int target)
+{
+	int	index;
+
+	index = 0;
+	while (index < s->size_b)
+	{
+		if (s->b[index] == target)
+			return (index);
+		index++;
+	}
+	return (-1);
+}
+
+static void	creasing_sort(t_stacks *s)
+{
+	int	target;
+
+	target = s->size_b - 1;
+	while (s->size_b > 0)
+	{
+		put_on_top(s, find_index(s, target));
+		target--;
+		pa(s, 1);
+	}
+}
+
+void	chunk_sort(t_stacks *s)
+{
+	int	chunk_count;
+	int	chunk_size;
+
+	chunk_count = 0;
+	while (chunk_count * chunk_count < s->size_a)
+		chunk_count++;
+	chunk_size = (s->size_a + chunk_count - 1) / chunk_count;
+	index_ranking(s);
+	decreasing_sort(s, chunk_size);
+	creasing_sort(s);
 }

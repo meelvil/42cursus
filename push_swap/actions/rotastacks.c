@@ -1,18 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   rotastacks.c                                      :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: mbou-ani <mbou-ani@student.42.fr>         #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/11/19 23:49:00 by mbou-ani         #+#    #+#              */
-/*   Updated: 2026/12/07 18:56:26 by mbou-ani        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   rotastacks.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mbou-ani <mbou-ani@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/19 23:49:00 by mbou-ani          #+#    #+#             */
+/*   Updated: 2026/12/10 15:17:56 by mbou-ani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/push_swap.h"
 
-void	ra(t_stacks *s)
+void	ra(t_stacks *s, int print)
 {
 	int	temp;
 
@@ -21,10 +21,11 @@ void	ra(t_stacks *s)
 	temp = s->a[0];
 	shift_left(s->a, s->size_a);
 	s->a[s->size_a - 1] = temp;
-	put_op(s, OP_RA, "ra");
+	if (print)
+		put_op(s, OP_RA, "ra");
 }
 
-void	rb(t_stacks *s)
+void	rb(t_stacks *s, int print)
 {
 	int	temp;
 
@@ -33,10 +34,11 @@ void	rb(t_stacks *s)
 	temp = s->b[0];
 	shift_left(s->b, s->size_b);
 	s->b[s->size_b - 1] = temp;
-	put_op(s, OP_RB, "rb");
+	if (print)
+		put_op(s, OP_RB, "rb");
 }
 
-void	rr(t_stacks *s)
+void	rr(t_stacks *s, int print)
 {
 	int	tempa;
 	int	tempb;
@@ -53,5 +55,6 @@ void	rr(t_stacks *s)
 		shift_left(s->b, s->size_b);
 		s->b[s->size_b - 1] = tempb;
 	}
-	put_op(s, OP_RR, "rr");
+	if (print)
+		put_op(s, OP_RR, "rr");
 }

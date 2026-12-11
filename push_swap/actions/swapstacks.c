@@ -1,18 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   swapstacks.c                                      :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: mbou-ani <mbou-ani@student.42.fr>         #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/11/19 23:45:13 by mbou-ani         #+#    #+#              */
-/*   Updated: 2026/12/07 18:56:23 by mbou-ani        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   swapstacks.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mbou-ani <mbou-ani@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/19 23:45:13 by mbou-ani          #+#    #+#             */
+/*   Updated: 2026/12/10 15:18:04 by mbou-ani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/push_swap.h"
 
-void	sa(t_stacks *s)
+void	sa(t_stacks *s, int print)
 {
 	int	temp;
 
@@ -21,10 +21,11 @@ void	sa(t_stacks *s)
 	temp = s->a[0];
 	s->a[0] = s->a[1];
 	s->a[1] = temp;
-	put_op(s, OP_SA, "sa");
+	if (print)
+		put_op(s, OP_SA, "sa");
 }
 
-void	sb(t_stacks *s)
+void	sb(t_stacks *s, int print)
 {
 	int	temp;
 
@@ -33,10 +34,11 @@ void	sb(t_stacks *s)
 	temp = s->b[0];
 	s->b[0] = s->b[1];
 	s->b[1] = temp;
-	put_op(s, OP_SB, "sb");
+	if (print)
+		put_op(s, OP_SB, "sb");
 }
 
-void	ss(t_stacks *s)
+void	ss(t_stacks *s, int print)
 {
 	int	tempa;
 	int	tempb;
@@ -53,5 +55,6 @@ void	ss(t_stacks *s)
 		s->b[0] = s->b[1];
 		s->b[1] = tempb;
 	}
-	put_op(s, OP_SS, "ss");
+	if (print)
+		put_op(s, OP_SS, "ss");
 }

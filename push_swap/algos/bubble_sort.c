@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   bubble_sort.c                                     :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: mbou-ani <mbou-ani@student.42.fr>         #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/12/07 13:04:04 by mbou-ani         #+#    #+#              */
-/*   Updated: 2026/12/07 18:56:13 by mbou-ani        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   bubble_sort.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mbou-ani <mbou-ani@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/07 13:04:04 by mbou-ani          #+#    #+#             */
+/*   Updated: 2026/12/10 15:19:13 by mbou-ani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,30 +35,26 @@ void	put_on_top(t_stacks *s, int index)
 	if (index <= s->size_a / 2)
 	{
 		while (index-- > 0)
-			ra(s);
+			ra(s, 1);
 	}
 	else
 	{
 		count = s->size_a - index;
 		{
 			while (count-- > 0)
-				rra(s);
+				rra(s, 1);
 		}
 	}
 }
 
 void	bubble_sort(t_stacks *s)
 {
-	int	i;
-
-	i = 0;
 	while (compute_disorder(s) > 0.0)
 	{
 		put_on_top(s, findmin(s));
 		if (compute_disorder(s) > 0.0)
-			pb(s);
-		i++;
+			pb(s, 1);
 	}
 	while (s->size_b > 0)
-		pa(s);
+		pa(s, 1);
 }
