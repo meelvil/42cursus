@@ -1,17 +1,20 @@
 class Plant:
-    def __init__(self, name: str, height: float, day: int) -> None:
+    def __init__(self, name: str, height: float, ltime: int) -> None:
         self.name = name
         self.height = height
-        self.day = day
+        self.ltime = ltime
 
     def show(self) -> None:
-        print(f"{self.name}: {round(self.height, 1)}, {self.day} days old")
+        print(f"{self.name}: {round(self.height, 1)}cm, {self.ltime} days old")
 
     def grow(self) -> None:
-        self.height *= 1.03
+        if (self.ltime > 20):
+            self.height *= 1.02
+        else:
+            self.height *= 1.04
 
     def age(self) -> None:
-        self.day += 1
+        self.ltime += 1
 
 
 rose = Plant("Rose", 25.0, 30)
