@@ -17,17 +17,18 @@ class Plant:
         self.ltime += 1
 
 
-rose = Plant("Rose", 25.0, 30)
-baseheight = rose.height
+if __name__ == "__main__":
+    rose = Plant("Rose", 25.0, 30)
+    baseheight = rose.height
 
-print("=== Garden Plant Growth ===")
-rose.show()
-
-for days in range(1, 8):
-    print(f"=== Day {days} ===")
-    rose.age()
-    rose.grow()
+    print("=== Garden Plant Growth ===")
     rose.show()
 
-finalheight = rose.height
-print(f"Growth this week: {round(finalheight - baseheight, 1)}cm")
+    for days in range(1, 8):
+        print(f"=== Day {days} ===")
+        rose.age()
+        rose.grow()
+        rose.show()
+
+    finalheight = rose.height
+    print(f"Growth this week: {round(finalheight - baseheight, 1)}cm")
