@@ -57,17 +57,23 @@ class Plant:
 
 
 class Flower(Plant):
-    def __init__(self, name: str, height: float, ltime: int, color: str):
+    def __init__(self, name: str, height: float, ltime: int, color: str,
+                 bloomed: int):
         print("=== Flower")
         super().__init__(name, height, ltime)
         self._color = color
+        self._bloomed = 0
 
     def bloom(self) -> None:
-        print(f"{self.name} is blooming beautifully!")
+        self._bloomed = 1
 
     def show(self) -> None:
         Plant.show(self)
         print(f" Color: {self._color}")
+        if (self._bloomed == 1):
+            print(f" {self._name} is blooming beautifully!")
+        else:
+            print(f" {self._name} has not bloomed yet")
 
 
 class Tree(Plant):
@@ -77,8 +83,9 @@ class Tree(Plant):
         super().__init__(name, height, ltime)
         self._trunk_diameter = trunk_diameter
 
-    def produce_shade(self, shade_size) -> None:
-        print("asking the oak to produce shade")
+    def produce_shade(self) -> None:
+        print(f"Tree {self._name} now produces a shade of "
+              f"{self._height}cm long and {self._trunk_diameter}cm wide.")
 
     def show(self) -> None:
         Plant.show(self)
@@ -98,10 +105,21 @@ class Vegetable(Plant):
         print(f" Harvest season: {self._harvest}")
         print(f" Nutritional value: {self._nutri_val}")
 
+    def evolve(self, days: int) -> None:
+        for i in range(days):
+            self._ltime += 1
+            self._nutri_val += 1
+            self.grow()
 
-flower = Flower("Rose", 15.0, 10, "Red")
+
+flower = Flower("Rose", 15.0, 10, "Red", 0)
+flower.show()
+flower.bloom()
 flower.show()
 tree = Tree("Oak", 200.0, 365, 5.0)
 tree.show()
+tree.produce_shade()
 vegetable = Vegetable("Tomato", 5.0, 10, "April", 0)
+vegetable.show()
+vegetable.evolve(20)
 vegetable.show()
