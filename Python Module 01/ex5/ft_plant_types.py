@@ -22,9 +22,9 @@ class Plant:
 
     def grow(self) -> None:
         if (self._ltime > 20):
-            self._height *= 1.02
-        else:
             self._height *= 1.04
+        else:
+            self._height *= 1.1
 
     def age(self) -> None:
         self._ltime += 1
@@ -116,9 +116,11 @@ flower = Flower("Rose", 15.0, 10, "Red", 0)
 flower.show()
 flower.bloom()
 flower.show()
+
 tree = Tree("Oak", 200.0, 365, 5.0)
 tree.show()
 tree.produce_shade()
+
 vegetable = Vegetable("Tomato", 5.0, 10, "April", 0)
 vegetable.show()
 vegetable.evolve(20)
