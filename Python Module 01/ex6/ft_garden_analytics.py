@@ -127,6 +127,7 @@ class Vegetable(Plant):
             self._nutri_val += 1
             self.grow()
 
+
 print("=== Garden Analytics ===")
-flower = Flower("Rose", 15.0, 366, "Red", 0)
+flower = Flower("Unknown plant", 15.0, 366, "Red", 0)
 flower.show()
