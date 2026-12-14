@@ -1,16 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   get_next_line_utils.c                              :+:      :+:    :+:   */
+/*   get_next_line_utils_bonus.c                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: edolemai <edolemai@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: mbou-ani <mbou-ani@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 15:30:52 by edolemai          #+#    #+#             */
-/*   Updated: 2026/12/10 11:05:10 by edolemai         ###   ########lyon.fr   */
+/*   Updated: 2026/12/14 11:40:09 by mbou-ani         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../includes/get_next_line.h"
+#include "../includes/get_next_line_bonus.h"
 
 size_t	ft_strlen(const char *str)
 {

@@ -26,7 +26,7 @@ static	void	assign_values(char *models[3], char *algos[3],
 	algos[2] = "O(n log n)";
 }
 
-char	*dispatcher(t_stacks *s, char *model)
+char	*dispatcher(t_stacks *s, char *model, float disorder)
 {
 	int		i;
 	char	*models[3];
@@ -39,7 +39,8 @@ char	*dispatcher(t_stacks *s, char *model)
 	{
 		if (ft_strcmp(model, models[i]) == 0)
 		{
-			sorts[i](s, 1);
+			if (disorder > 0.0)
+				sorts[i](s, 1);
 			return (algos[i]);
 		}
 		i++;

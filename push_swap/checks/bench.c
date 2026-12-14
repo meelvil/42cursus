@@ -3,51 +3,78 @@
 /*                                                        :::      ::::::::   */
 /*   bench.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mbou-ani <mbou-ani@student.42.fr>          +#+  +:+       +#+        */
+/*   By: edolemai <edolemai@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 09:56:24 by mbou-ani          #+#    #+#             */
-/*   Updated: 2026/12/11 13:25:49 by mbou-ani         ###   ########.fr       */
+/*   Updated: 2026/12/13 12:56:48 by edolemai         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../includes/ft_printf.h"
+#include <unistd.h>
 #include "../includes/push_swap.h"
 
-void	show_disorder(float disorder)
-{
-	int	decimal;
+#define VIOLET "\033[38;5;99m"
+#define GOLD "\033[38;5;220m"
+#define RESET "\033[0m"
 
-	decimal = (int)(disorder * 10000.0 + 0.5);
-	ft_printf("[bench] disorder: %d.", decimal / 100);
-	if (decimal % 100 < 10)
-		ft_printf("0");
-	ft_printf("%d%%\n", decimal % 100);
+static void	put_str_err(char *str)
+{
+	int	len;
+
+	len = 0;
+	while (str[len])
+		len++;
+	write(2, str, len);
 }
 
-void	show_strategy(char *flag, char *complexity)
+static void	put_nbr_err(long nb)
 {
-	ft_printf("[bench] %s / %s\n", strategy_name(flag), complexity);
+	char	c;
+
+	if (nb > 9)
+		put_nbr_err(nb / 10);
+	c = nb % 10 + '0';
+	write(2, &c, 1);
 }
 
-void	show_totalops(t_stacks *s)
+static void	put_line_err(char *before, long nb, char *after)
 {
-	ft_printf("[bench] total_ops: %d\n", calc_op(s));
+	put_str_err(VIOLET);
+	put_str_err(before);
+	put_str_err(GOLD);
+	put_nbr_err(nb);
+	put_str_err(after);
 }
 
-void	show_allops(t_stacks *s)
+static void	show_allops(t_stacks *s)
 {
-	ft_printf("[bench] sa: %d sb: %d ss: %d pa: %d pb : %d\n",
-		s->ops[OP_SA], s->ops[OP_SB], s->ops[OP_SS], s->ops[OP_PA],
-		s->ops[OP_PB]);
-	ft_printf("[bench] ra: %d rb: %d rr: %d rra: %d rrb : %d rrr : %d\n",
-		s->ops[OP_RA], s->ops[OP_RB], s->ops[OP_RR], s->ops[OP_RRA],
-		s->ops[OP_RRB], s->ops[OP_RRR]);
+	put_line_err("[bench] sa: ", s->ops[OP_SA], " ");
+	put_line_err("sb: ", s->ops[OP_SB], " ");
+	put_line_err("ss: ", s->ops[OP_SS], " ");
+	put_line_err("pa: ", s->ops[OP_PA], " ");
+	put_line_err("pb: ", s->ops[OP_PB], "\n");
+	put_line_err("[bench] ra: ", s->ops[OP_RA], " ");
+	put_line_err("rb: ", s->ops[OP_RB], " ");
+	put_line_err("rr: ", s->ops[OP_RR], " ");
+	put_line_err("rra: ", s->ops[OP_RRA], " ");
+	put_line_err("rrb: ", s->ops[OP_RRB], " ");
+	put_line_err("rrr: ", s->ops[OP_RRR], "\n");
 }
 
 void	print_bench(t_stacks *s, char *flag, char *complexity, float disorder)
 {
-	show_disorder(disorder);
-	show_strategy(flag, complexity);
-	show_totalops(s);
+	int	decimal;
+
+	decimal = (int)(disorder * 10000.0 + 0.5);
+	put_line_err("[bench] disorder: ", decimal / 100, ".");
+	if (decimal % 100 < 10)
+		put_str_err("0");
+	put_line_err("", decimal % 100, "%\n");
+	put_str_err(VIOLET "[bench] strategy: " GOLD);
+	put_str_err(strategy_name(flag));
+	put_str_err(" / ");
+	put_str_err(complexity);
+	put_line_err("\n[bench] total_ops: ", calc_op(s), "\n");
 	show_allops(s);
+	put_str_err(RESET);
 }

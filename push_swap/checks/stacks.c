@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   stacks.c                                          :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: mbou-ani <mbou-ani@student.42.fr>         #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/11/19 12:25:24 by mbou-ani         #+#    #+#              */
-/*   Updated: 2026/12/11 14:48:03 by mbou-ani        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   stacks.c                                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: edolemai <edolemai@student.42lyon.fr>      +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/19 12:25:24 by mbou-ani          #+#    #+#             */
+/*   Updated: 2026/12/13 13:03:16 by edolemai         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,8 +65,10 @@ static int	double_check(t_stacks *s)
 static int	parse_arg(t_stacks *s, char *arg)
 {
 	int	i;
+	int	found;
 
 	i = 0;
+	found = 0;
 	while (arg[i])
 	{
 		while (arg[i] == ' ')
@@ -78,9 +80,12 @@ static int	parse_arg(t_stacks *s, char *arg)
 		if (!atoi_check(arg + i, &s->a[s->size_a]))
 			return (0);
 		s->size_a++;
+		found = 1;
 		while (arg[i] && arg[i] != ' ')
 			i++;
 	}
+	if (!found)
+		return (errors(), 0);
 	return (1);
 }
 
@@ -92,7 +97,6 @@ int	*parse_stacks(t_stacks *s, int argc, char *argv[])
 	i = 0;
 	while (i < OP_TOTAL)
 		s->ops[i++] = 0;
-	s->quiet = 0;
 	s->size_a = 0;
 	s->size_b = 0;
 	index = 1;

@@ -19,7 +19,7 @@ static void	put_on_top(t_stacks *s, int index, int bench)
 	if (index <= s->size_b / 2)
 	{
 		while (index-- > 0)
-			rb(s, 1);
+			rb(s, bench);
 	}
 	else
 	{

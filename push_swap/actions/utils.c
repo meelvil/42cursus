@@ -54,8 +54,7 @@ void	shift_right(int *stack, int size)
 void	put_op(t_stacks *s, t_op operation, char *name)
 {
 	s->ops[operation]++;
-	if (!s->quiet)
-		ft_printf("%s\n", name);
+	ft_printf("%s\n", name);
 }
 
 int	calc_op(t_stacks *s)

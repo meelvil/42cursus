@@ -1,0 +1,6 @@
+*.o
+*.d
+push_swap
+checker
+checker_linux
+bench.txt

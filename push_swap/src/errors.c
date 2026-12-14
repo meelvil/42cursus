@@ -6,14 +6,13 @@
 /*   By: edolemai <edolemai@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 13:34:08 by mbou-ani          #+#    #+#             */
-/*   Updated: 2026/12/10 08:15:05 by edolemai         ###   ########lyon.fr   */
+/*   Updated: 2026/12/13 12:37:25 by edolemai         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../includes/push_swap.h"
-#include "../includes/ft_printf.h"
+#include <unistd.h>
 
 void	errors(void)
 {
-	ft_printf("Error\n");
+	write(2, "Error\n", 6);
 }
