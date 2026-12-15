@@ -1,0 +1,7 @@
+{
+    "files.eol": "\n",
+    "[c]": {
+        "files.eol": "\n",
+        "editor.defaultFormatter": "keyhr.42-c-format"
+    }
+}
