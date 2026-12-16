@@ -1,6 +1,8 @@
 #include <stdlib.h>
 #include <stdio.h>
 
+// Reproduce the behavior of the function strdup (man strdup).
+
 int ft_strlen(char *str)
 {
     int i;

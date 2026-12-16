@@ -1,22 +1,26 @@
 #include <unistd.h>
 
+void ft_putstr(char *str, int start, int end)
+{
+	while (start <= end)
+	{
+		write(1, &str[start], 1);
+		start++;
+	}
+}
+
 int	main(int argc, char *argv[])
 {
 	int	i;
-	int	word;
+	int start;
 
 	i = 0;
+	start = 0;
 	if (argc == 2)
 	{
 		while (argv[1][i] && argv[1][i] != ' ')
 			i++;
-		word = i;
-		i = 0;
-		while (i <= word)
-		{
-			write(1, &argv[1][i], 1);
-			i++;
-		}
+		ft_putstr(argv[1], start, i);
 	}
 	write(1, "\n", 1);
 	return (0);
