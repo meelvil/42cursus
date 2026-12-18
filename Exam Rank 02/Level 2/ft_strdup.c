@@ -31,7 +31,7 @@ char	*ft_strdup(char *src)
 	return (output);
 }
 
-int	main(void)
-{
-	printf("%s\n", ft_strdup("Melvil"));
-}
+// int	main(void)
+// {
+// 	printf("%s\n", ft_strdup("Melvil"));
+// }

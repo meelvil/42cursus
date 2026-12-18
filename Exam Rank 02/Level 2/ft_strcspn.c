@@ -23,14 +23,14 @@ size_t	ft_strcspn(const char *s, const char *reject)
 	return (i);
 }
 
-int	main(int argc, char **argv)
-{
-	int	i;
+// int	main(int argc, char **argv)
+// {
+// 	int	i;
 
-	if (argc == 3)
-	{
-		i = (int) ft_strcspn(argv[1], argv[2]);
-		printf("%d\n", i);
-	}
-	return (0);
-}
+// 	if (argc == 3)
+// 	{
+// 		i = (int) ft_strcspn(argv[1], argv[2]);
+// 		printf("%d\n", i);
+// 	}
+// 	return (0);
+// }
