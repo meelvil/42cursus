@@ -1,5 +1,7 @@
 #include <stdio.h>
 
+// Function that returns the length of a string.
+
 int	ft_strlen(char *str)
 {
 	int	i;

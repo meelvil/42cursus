@@ -1,5 +1,7 @@
 #include <stdio.h>
 
+// Function that swaps the contents of two integers given by address.
+
 void	ft_swap(int *a, int *b)
 {
 	int	temp;

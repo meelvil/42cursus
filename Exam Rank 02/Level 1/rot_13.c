@@ -1,5 +1,8 @@
 #include <unistd.h>
 
+// Program that displays a string with each letter replaced by the one 13
+// positions after it in the alphabet (wrapping), case kept.
+
 int	main(int argc, char *argv[])
 {
 	int	i;

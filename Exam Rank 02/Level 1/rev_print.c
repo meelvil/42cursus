@@ -1,5 +1,7 @@
 #include <unistd.h>
 
+// Program that displays a string in reverse, followed by a newline.
+
 int	main(int argc, char *argv[])
 {
 	int	i;

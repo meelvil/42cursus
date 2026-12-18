@@ -1,5 +1,7 @@
 #include <unistd.h>
 
+// Program that displays the first word of a string, followed by a newline.
+
 void ft_putstr(char *str, int start, int end)
 {
 	while (start <= end)

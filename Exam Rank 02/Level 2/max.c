@@ -4,18 +4,18 @@
 
 int	max(int *tab, unsigned int len)
 {
-    unsigned int i;
-    int max;
+	unsigned int	i;
+	int				max;
 
-    i = 0;
-    max = 0;
-    while (i < len)
-    {
-        if (tab[i] > max)
-            max = tab[i];
-        i++;
-    }
-    return (max);
+	i = 0;
+	max = 0;
+	while (i < len)
+	{
+		if (tab[i] > max)
+			max = tab[i];
+		i++;
+	}
+	return (max);
 }
 
 // int main(void)

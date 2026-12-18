@@ -1,5 +1,8 @@
 #include <unistd.h>
 
+// Program that displays a string with uppercase letters turned to lowercase
+// and lowercase turned to uppercase.
+
 int	main(int argc, char *argv[])
 {
 	int	i;

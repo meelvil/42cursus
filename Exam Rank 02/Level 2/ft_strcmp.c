@@ -2,18 +2,18 @@
 
 // Reproduce the behavior of the function strcmp (man strcmp).
 
-int    ft_strcmp(char *s1, char *s2)
+int	ft_strcmp(char *s1, char *s2)
 {
-    int i;
+	int	i;
 
-    i = 0;
-    while (s1[i] && s2[i])
-    {
-        if (s1[i] - s2[i] != 0)
-            return (s1[i] - s2[i]);
-        i++;
-    }
-    return (s1[i] - s2[i]);
+	i = 0;
+	while (s1[i] && s2[i])
+	{
+		if (s1[i] - s2[i] != 0)
+			return (s1[i] - s2[i]);
+		i++;
+	}
+	return (s1[i] - s2[i]);
 }
 
 // int main(int argc, char *argv[])

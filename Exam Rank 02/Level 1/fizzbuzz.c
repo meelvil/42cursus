@@ -1,5 +1,8 @@
 #include <unistd.h>
 
+// Program that prints numbers 1 to 100, replacing multiples of 3 with fizz,
+// of 5 with buzz and of both with fizzbuzz.
+
 void	ft_putchar(char c)
 {
 	write(1, &c, 1);

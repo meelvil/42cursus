@@ -1,5 +1,8 @@
 #include <unistd.h>
 
+// Program that prints each letter of a string repeated as many times as its
+// position in the alphabet (a = 1, b = 2...), other characters once.
+
 int	main(int argc, char *argv[])
 {
 	int	i;

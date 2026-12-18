@@ -1,5 +1,8 @@
 #include <unistd.h>
 
+// Program that takes a string and two characters, and replaces every
+// occurrence of the first character by the second one.
+
 int	main(int argc, char *argv[])
 {
 	int	i;

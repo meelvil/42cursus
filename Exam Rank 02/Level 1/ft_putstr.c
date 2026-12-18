@@ -1,5 +1,7 @@
 #include <unistd.h>
 
+// Function that writes a string to the standard output.
+
 void	ft_putstr(char *str)
 {
 	int	i;
