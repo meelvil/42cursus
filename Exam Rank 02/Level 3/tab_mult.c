@@ -59,8 +59,6 @@ void print_tab(int n)
 
 int main(int argc, char **argv)
 {
-    int n;
-
     if (argc == 2)
         print_tab(ft_atoi(argv[1]));
     else

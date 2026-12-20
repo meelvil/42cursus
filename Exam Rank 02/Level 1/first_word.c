@@ -4,7 +4,7 @@
 
 void ft_putstr(char *str, int start, int end)
 {
-	while (start <= end)
+	while (start < end)
 	{
 		write(1, &str[start], 1);
 		start++;
@@ -20,6 +20,9 @@ int	main(int argc, char *argv[])
 	start = 0;
 	if (argc == 2)
 	{
+		while (argv[1][i] == ' ' || argv[1][i] == '\t')
+			i++;
+		start = i;
 		while (argv[1][i] && argv[1][i] != ' ')
 			i++;
 		ft_putstr(argv[1], start, i);
