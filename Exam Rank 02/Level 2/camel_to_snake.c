@@ -36,7 +36,6 @@ void	count_cap(char *str, int *count)
 		i++;
 	}
 }
-
 void	to_lower(char *str)
 {
 	int	i;
