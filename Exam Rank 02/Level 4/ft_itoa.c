@@ -1,42 +1,56 @@
 #include <stdio.h>
+#include <stdlib.h>
 
-int digits(int nbr)
+int digits(long int n)
 {
     int i;
 
     i = 0;
-    if (nbr < 0)
+    if (n < 0)
     {
-        nbr = -nbr;
+        n = -n;
         i++;
     }
-    if (nbr < 10)
-        i++;
-    if (nbr >= 10)
+    while (n > 0)
     {
-        while (nbr > 0)
-        {
-            nbr /= 10;
-            i++;
-        }
+        i++;
+        n /= 10;
     }
     return (i);
 }
 
 char *ft_itoa(int nbr)
 {
-    char *res;
+    long int n;
     int i;
+    char *output;
 
-    i = 0;
-    res = malloc(sizeof(char) * (digits(nbr) + 1));
-    if (!res)
+    n = nbr;
+    i = digits(n);
+    output = malloc(sizeof(char) * (i + 1));
+    if (!output)
         return (NULL);
-    res[i] = '\0';
-    return (res);
+    output[i--] = '\0';
+    if (n < 0)
+    {
+        output[0] = '-';
+        n = -n;
+    }
+    if (n == 0)
+    {
+        output[0] = '0';
+        return (output);
+    }
+    while (n > 0)
+    {
+        output[i] = n % 10 + '0';
+        n /= 10;
+        i--;
+    }
+    return (output);
 }
 
-int main(void)
-{
-    printf("%d\n", digits(-10));
-}
+// int main(void)
+// {
+//     printf("%s\n", ft_itoa(-123));
+// }
