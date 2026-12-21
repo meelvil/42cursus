@@ -25,9 +25,10 @@ static int cntwords(char *s)
             i++;
     }
     return (count);
+
 }
 
-static char *wordsep(char *s)
+char *wordsep(char *s)
 {
     int i;
     char *word;
@@ -71,28 +72,28 @@ char **ft_split(char *str)
         else
             i++;
     }
-    splitted[j] = NULL;
+    splitted[j] = '\0';
     return (splitted);
 }
 
-int main(int argc, char **argv)
-{
-    int i;
-    char **tab;
+// int main(int argc, char **argv)
+// {
+//     int i;
+//     char **tab;
 
-    if (argc == 2)
-    {
-        tab = ft_split(argv[1]);
-        if (!tab)
-            return (1);
-        i = 0;
-        while (tab[i])
-        {
-            printf("%s\n", tab[i]);
-            free(tab[i]);
-            i++;
-        }
-        free(tab);
-    }
-    return (0);
-}
+//     if (argc == 2)
+//     {
+//         tab = ft_split(argv[1]);
+//         if (!tab)
+//             return (1);
+//         i = 0;
+//         while (tab[i])
+//         {
+//             printf("%s\n", tab[i]);
+//             free(tab[i]);
+//             i++;
+//         }
+//         free(tab);
+//     }
+//     return (0);
+// }
