@@ -69,8 +69,8 @@ class Tree(Plant):
 
     def produce_shade(self) -> None:
         print("[asking the oak to produce shade]")
-        print(f"Tree {self.name} now produces a shade of {self.height:.1f}cm "
-              f"long and")
+        print(f"Tree {self.name} now produces a shade of {self._height:.1f}cm "
+              f"long and {self.trunk_diameter}cm wide")
 
 
 class Vegetable(Plant):
@@ -98,6 +98,7 @@ if __name__ == "__main__":
 
     oak = Tree("Oak", 200, 365, 5)
     oak.show()
+    oak.produce_shade()
 
     print()
 

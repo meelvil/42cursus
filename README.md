@@ -1,23 +1,30 @@
+<!--
+New project validated? Update:
+  1. "validated" and "best score" badges
+  2. Projects: card, score (assets/score-XXX.svg), 👤 Solo / 👥 Duo / 👥 Group of 3
+  3. "Currently working on": remove the line
+  4. Journey: new step, date, "done" class
+  5. Usage: new line
+  6. Skills: anything new
+Other score: copy an SVG from assets/ and change the number (2 places).
+-->
+
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f0c29,50:302b63,100:24243e&height=200&section=header&text=42cursus&fontSize=70&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=My%20journey%20through%20the%2042%20curriculum&descSize=18&descAlignY=60" alt="42cursus" width="100%">
-
-<a href="https://github.com/meelvl"><img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=18&pause=1200&color=A78BFA&center=true&vCenter=true&width=520&lines=Think+in+pointers.;Free+what+you+malloc.;Sort+fast%2C+move+less.;Ship+it+with+zero+leaks." alt="typing"></a>
-
-<br><br>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f0c29,50:302b63,100:24243e&height=180&section=header&text=42cursus&fontSize=70&fontColor=ffffff&animation=fadeIn&fontAlignY=38" alt="42cursus" width="100%">
 
 ![School](https://img.shields.io/badge/school-42-000000?style=for-the-badge&logo=42&logoColor=white)
 ![C](https://img.shields.io/badge/C-00599C?style=for-the-badge&logo=c&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Norm](https://img.shields.io/badge/norminette-passing-2ea44f?style=for-the-badge)
+![Norm](https://img.shields.io/badge/code%20style-Norm-302b63?style=for-the-badge)
 
-![Projects](https://img.shields.io/badge/projects%20validated-4-8b5cf6?style=flat-square)
-![Best](https://img.shields.io/badge/best%20score-125%2F100-f59e0b?style=flat-square)
+![Projects](https://img.shields.io/badge/validated-5-8b5cf6?style=flat-square)
+![Best](https://img.shields.io/badge/best%20score-125%2F100-047857?style=flat-square)
 ![Status](https://img.shields.io/badge/status-in%20progress-38bdf8?style=flat-square)
 
 <br>
 
-[About](#-about) · [Projects](#-projects) · [Skills](#-skills) · [Usage](#-usage) · [Author](#-author)
+[About](#-about) · [Projects](#-projects) · [Journey](#-journey) · [Skills](#-skills) · [Usage](#-usage) · [Author](#-author)
 
 </div>
 
@@ -33,25 +40,79 @@ The curriculum starts with **C** and the fundamentals of how computers really wo
 
 ## ✦ Projects
 
-<div align="center">
+<sub>👤 solo &nbsp;·&nbsp; 👥 group &nbsp;·&nbsp; ✓ mandatory part &nbsp;·&nbsp; ★ bonus validated</sub>
 
-| | Project | Description | Status | Grade |
-| :---: | :--- | :--- | :---: | :---: |
-| 📚 | [**libft**](./libft) | My own C library: re-implementation of standard `libc` functions, plus extra utilities and linked-list helpers. | ✅ Validated | ![100](https://img.shields.io/badge/100%2F100-2ea44f?style=flat-square) |
-| 🖨️ | [**ft_printf**](./ft_printf) | Re-implementation of `printf` using variadic arguments. | ✅ Validated | ![100](https://img.shields.io/badge/100%2F100-2ea44f?style=flat-square) |
-| 📄 | [**get_next_line**](./get_next_line) | Reads a file descriptor line by line, using static variables and a dynamic buffer. | ✅ Validated | ![100](https://img.shields.io/badge/100%2F100-2ea44f?style=flat-square) |
-| 🔀 | [**push_swap**](./push_swap) | Sorts a stack of integers with a limited set of operations. Four strategies (selection, chunk, radix, adaptive) plus a `checker` bonus. | ✅ Validated | ![125](https://img.shields.io/badge/125%2F100-f59e0b?style=flat-square) |
-| 🎓 | [**Exam Rank 02**](./Exam%20Rank%2002) | Revision of the level 1 and 2 exam exercises. | 🔁 Practice | — |
-| 🐍 | [**Python Module 00**](./Python%20Module%2000) | First steps in Python: variables, functions, loops and recursion through garden-themed exercises (`ex0`–`ex7`). | 🚧 In progress | — |
-| 🐍 | [**Python Module 01**](./Python%20Module%2001) | Going further in Python (`ex0`–`ex6`). | 🚧 In progress | — |
-
-</div>
+<table>
+<tr>
+<td width="50%" valign="top">
+<h3>📚 <a href="./libft">libft</a></h3>
+<img src="./assets/score-100.svg" alt="100/100" height="30">
+<p>My own C standard library, rebuilt from scratch.</p>
+<p><sub>👤 Solo</sub></p>
+<p><code>C</code> <code>memory</code> <code>linked lists</code></p>
+</td>
+<td width="50%" valign="top">
+<h3>🖨️ <a href="./ft_printf">ft_printf</a></h3>
+<img src="./assets/score-100.svg" alt="100/100" height="30">
+<p><code>printf</code>, re-implemented.</p>
+<p><sub>👤 Solo</sub></p>
+<p><code>variadic</code> <code>formatting</code></p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<h3>📄 <a href="./get_next_line">get_next_line</a></h3>
+<img src="./assets/score-100.svg" alt="100/100" height="30">
+<p>Reads a file one line at a time.</p>
+<p><sub>👤 Solo</sub></p>
+<p><code>static</code> <code>file descriptors</code></p>
+</td>
+<td width="50%" valign="top">
+<h3>🔀 <a href="./push_swap">push_swap</a></h3>
+<img src="./assets/score-125.svg" alt="125/100" height="30">
+<p>Sorts a stack in as few moves as possible.</p>
+<p><sub>👥 Duo · with <b>edolemai</b></sub></p>
+<p><code>algorithms</code> <code>complexity</code> <code>bonus</code></p>
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top">
+<h3>🎓 <a href="./Exam%20Rank%2002">Exam Rank 02</a></h3>
+<img src="./assets/score-100.svg" alt="100/100" height="30">
+<p>C exam, with my practice exercises (levels 1 to 4).</p>
+<p><sub>👤 Solo</sub></p>
+<p><code>C</code> <code>exam</code> <code>strings</code> <code>linked lists</code></p>
+</td>
+</tr>
+</table>
 
 > [!TIP]
 > **push_swap** earned **125/100**: all mandatory tests plus the full bonus, with the adaptive strategy staying within the benchmark limits.
 
-> [!NOTE]
-> More projects will be added as I progress through the cursus.
+### Currently working on
+
+| | Track | Content | Status |
+| :---: | :--- | :--- | :---: |
+| 🐍 | [**Python Module 00**](./Python%20Module%2000) | Variables, functions, loops and recursion, garden-themed (`ex0`–`ex7`) | 🚧 In progress |
+| 🌱 | [**Python Module 01**](./Python%20Module%2001) | Classes, object creation, encapsulation and plant types (`ex0`–`ex5`) | 🚧 In progress |
+
+<br>
+
+## ✦ Journey
+
+```mermaid
+flowchart LR
+    A(["📚 libft<br/>Nov 17, 2026"]) --> B(["🖨️ ft_printf<br/>Dec 3, 2026"])
+    B --> C(["📄 get_next_line<br/>Dec 4, 2026"])
+    C --> D(["🔀 push_swap ⭐<br/>Dec 15, 2026"])
+    D --> E(["🎓 Exam Rank 02<br/>Dec 22, 2026"])
+    E --> F(["🐍 Python modules<br/>in progress"])
+
+    classDef done fill:#302b63,stroke:#a78bfa,stroke-width:2px,color:#fff
+    classDef wip fill:#0f0c29,stroke:#38bdf8,stroke-width:2px,stroke-dasharray:5 5,color:#fff
+    class A,B,C,D,E done
+    class F wip
+```
 
 <br>
 
@@ -67,7 +128,7 @@ The curriculum starts with **C** and the fundamentals of how computers really wo
 - File descriptors, static variables, buffered I/O
 - Clean code following the **Norm**
 
-  </td>
+</td>
     <td width="33%" valign="top">
 
 **⚙️ Algorithms**
@@ -76,7 +137,7 @@ The curriculum starts with **C** and the fundamentals of how computers really wo
 - Linked lists and stack-based data structures
 - Adaptive strategies based on measured disorder
 
-  </td>
+</td>
     <td width="33%" valign="top">
 
 **🔧 Tooling**
@@ -85,7 +146,7 @@ The curriculum starts with **C** and the fundamentals of how computers really wo
 - Python basics and scripting
 - Peer evaluation and collaborative learning
 
-  </td>
+</td>
   </tr>
 </table>
 
@@ -93,13 +154,19 @@ The curriculum starts with **C** and the fundamentals of how computers really wo
 
 ## ✦ Usage
 
-Each project lives in its own folder, with its own `Makefile` and README.
-
 ```bash
 git clone https://github.com/meelvl/42cursus.git
-cd 42cursus/libft
-make
+cd 42cursus
 ```
+
+| Project | Build | Try it |
+| :--- | :--- | :--- |
+| **libft** | `make -C libft` | produces `libft/libft.a` |
+| **ft_printf** | `make -C ft_printf` | link the library into your program |
+| **get_next_line** | nothing to build | compile `get_next_line.c` and `get_next_line_utils.c` with your program |
+| **push_swap** | `make -C push_swap` | `./push_swap/push_swap 4 67 3 87 23` |
+| **checker** | `make -C push_swap bonus` | see the [push_swap README](./push_swap) |
+| **Python** | nothing to build | `python3 "Python Module 01/ex1/ft_garden_data.py"` |
 
 <br>
 
