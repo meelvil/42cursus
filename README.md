@@ -86,9 +86,6 @@ The curriculum starts with **C** and the fundamentals of how computers really wo
 </tr>
 </table>
 
-> [!TIP]
-> **push_swap** earned **125/100**: all mandatory tests plus the full bonus, with the adaptive strategy staying within the benchmark limits.
-
 ### Currently working on
 
 | | Track | Content | Status |
