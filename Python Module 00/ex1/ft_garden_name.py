@@ -3,4 +3,3 @@ def ft_garden_name() -> None:
     status = "Growing well!"
     print(f"Garden: {name}")
     print(f"Status: {status}")
-    
