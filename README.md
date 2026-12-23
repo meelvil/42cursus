@@ -46,14 +46,14 @@ The curriculum starts with **C** and the fundamentals of how computers really wo
 <tr>
 <td width="50%" valign="top">
 <h3>📚 <a href="./libft">libft</a></h3>
-<img src="./assets/score-100.svg" alt="100/100" height="30">
+<img src="./.assets/score-100.svg" alt="100/100" height="30">
 <p>My own C standard library, rebuilt from scratch.</p>
 <p><sub>👤 Solo</sub></p>
 <p><code>C</code> <code>memory</code> <code>linked lists</code></p>
 </td>
 <td width="50%" valign="top">
 <h3>🖨️ <a href="./ft_printf">ft_printf</a></h3>
-<img src="./assets/score-100.svg" alt="100/100" height="30">
+<img src="./.assets/score-100.svg" alt="100/100" height="30">
 <p><code>printf</code>, re-implemented.</p>
 <p><sub>👤 Solo</sub></p>
 <p><code>variadic</code> <code>formatting</code></p>
@@ -62,14 +62,14 @@ The curriculum starts with **C** and the fundamentals of how computers really wo
 <tr>
 <td width="50%" valign="top">
 <h3>📄 <a href="./get_next_line">get_next_line</a></h3>
-<img src="./assets/score-100.svg" alt="100/100" height="30">
+<img src="./.assets/score-100.svg" alt="100/100" height="30">
 <p>Reads a file one line at a time.</p>
 <p><sub>👤 Solo</sub></p>
 <p><code>static</code> <code>file descriptors</code></p>
 </td>
 <td width="50%" valign="top">
 <h3>🔀 <a href="./push_swap">push_swap</a></h3>
-<img src="./assets/score-125.svg" alt="125/100" height="30">
+<img src="./.assets/score-125.svg" alt="125/100" height="30">
 <p>Sorts a stack in as few moves as possible.</p>
 <p><sub>👥 Duo · with <b>edolemai</b></sub></p>
 <p><code>algorithms</code> <code>complexity</code> <code>bonus</code></p>
@@ -78,7 +78,7 @@ The curriculum starts with **C** and the fundamentals of how computers really wo
 <tr>
 <td colspan="2" valign="top">
 <h3>🎓 <a href="./Exam%20Rank%2002">Exam Rank 02</a></h3>
-<img src="./assets/score-100.svg" alt="100/100" height="30">
+<img src="./.assets/score-100.svg" alt="100/100" height="30">
 <p>C exam, with my practice exercises (levels 1 to 4).</p>
 <p><sub>👤 Solo</sub></p>
 <p><code>C</code> <code>exam</code> <code>strings</code> <code>linked lists</code></p>
