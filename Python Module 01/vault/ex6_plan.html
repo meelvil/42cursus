@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ex6 · Garden Analytics — plan</title>
+<style>
+  :root {
+    --bg: #110c18; --panel: #1a1324; --line: #2c2140;
+    --ame: #9b6fd6; --ame-2: #c4a6f0; --ame-3: #e9defa;
+    --text: #d9d0e6; --muted: #8c7fa3; --warn: #e6a1c4; --ok: #9fd6b8;
+    --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 15px/1.6 system-ui, "Segoe UI", sans-serif; }
+  header { padding: 48px 24px 24px; max-width: 1280px; margin: auto; }
+  h1 { margin: 0; font-weight: 600; color: var(--ame-3); letter-spacing: -.02em; }
+  h1 span { color: var(--ame); }
+  .sub { color: var(--muted); margin-top: 6px; }
+  .bar { height: 4px; background: var(--line); border-radius: 4px; margin-top: 24px; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--ame), var(--ame-2)); transition: width .3s; }
+  .count { font-size: 13px; color: var(--muted); margin-top: 6px; }
+  main { max-width: 1280px; margin: auto; padding: 0 24px 80px;
+         display: grid; grid-template-columns: minmax(0, 1fr) 440px; gap: 32px; }
+  @media (max-width: 1000px) { main { grid-template-columns: 1fr; } aside { position: static !important; } }
+
+  .step { border: 1px solid var(--line); border-radius: 10px; margin-bottom: 12px; background: var(--panel); transition: border-color .2s; }
+  .step.active { border-color: var(--ame); }
+  .step.done .head h3 { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--ame); }
+  .head { display: flex; align-items: center; gap: 14px; padding: 14px 18px; cursor: pointer; user-select: none; }
+  .num { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+         font: 600 13px var(--mono); color: var(--ame-2); border: 1px solid var(--ame); }
+  .step.done .num { background: var(--ame); color: var(--bg); }
+  .head h3 { margin: 0; font-size: 15px; font-weight: 600; color: var(--ame-3); flex: 1; }
+  .tag { font: 11px var(--mono); color: var(--muted); }
+  .chev { color: var(--muted); transition: transform .2s; }
+  .step.open .chev { transform: rotate(90deg); }
+  .body { display: none; padding: 0 18px 18px 60px; }
+  .step.open .body { display: block; }
+  .body h4 { margin: 16px 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--ame); }
+  .body p, .body li { margin: 4px 0; }
+  .body ul { padding-left: 18px; margin: 4px 0; }
+  code { font-family: var(--mono); font-size: 13px; color: var(--ame-2); }
+  pre { background: #0c0812; border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px;
+        overflow-x: auto; font: 13px/1.5 var(--mono); color: var(--text); margin: 8px 0; }
+  pre .c { color: var(--muted); }
+  pre .k { color: var(--ame-2); }
+  .trap { border-left: 2px solid var(--warn); padding: 6px 12px; margin: 10px 0; background: #e6a1c40d; }
+  .trap b { color: var(--warn); }
+  .good { border-left: 2px solid var(--ok); padding: 6px 12px; margin: 10px 0; background: #9fd6b80d; }
+  .good b { color: var(--ok); }
+  label.check { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; cursor: pointer; color: var(--muted); font-size: 13px; }
+  input[type=checkbox] { accent-color: var(--ame); width: 16px; height: 16px; }
+
+  aside { position: sticky; top: 16px; align-self: start; }
+  .term { background: #0c0812; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .term .top { padding: 10px 14px; border-bottom: 1px solid var(--line); font: 12px var(--mono); color: var(--muted); display: flex; justify-content: space-between; }
+  .out { font: 12.5px/1.55 var(--mono); padding: 10px 0; max-height: calc(100vh - 120px); overflow-y: auto; }
+  .out div { padding: 0 14px; white-space: pre; border-left: 2px solid transparent; cursor: pointer; transition: background .15s, opacity .15s; }
+  .out div:hover { background: #9b6fd614; }
+  .out.filter div { opacity: .28; }
+  .out.filter div.hl { opacity: 1; background: #9b6fd61f; border-left-color: var(--ame); color: var(--ame-3); }
+  .hint { font-size: 12px; color: var(--muted); margin-top: 8px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>ex6 <span>·</span> Garden Analytics</h1>
+  <div class="sub">Plan pas-à-pas pour retrouver l'output du sujet. Clique une étape → les lignes qu'elle produit s'allument à droite. Clique une ligne → l'étape responsable s'ouvre.</div>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="count" id="count"></div>
+</header>
+
+<main>
+<section id="steps"></section>
+<aside>
+  <div class="term">
+    <div class="top"><span>$&gt; python3 ft_garden_analytics.py</span><span id="filt"></span></div>
+    <div class="out" id="out"></div>
+  </div>
+  <div class="hint">Les espaces en début de ligne (<code> Color:</code>, <code> 0 shade</code>) font partie de l'output attendu.</div>
+</aside>
+</main>
+
+<template id="tpl">
+<!-- ============ 1 ============ -->
+<article data-id="1" data-title="Lire l'output comme une spec" data-tag="avant de coder">
+  <h4>Quoi</h4>
+  <p>L'énoncé est vague, mais l'output est précis. Avant de toucher au code, déduis-en les règles cachées :</p>
+  <ul>
+    <li><b>Rose</b> passe de 15.0 à <b>23.0</b> cm en <b>un seul</b> <code>grow()</code> → +8, pas un pourcentage.</li>
+    <li><b>Sunflower</b> passe de 80 à <b>110</b> cm et de 45 à <b>65</b> jours avec <b>1 grow et 1 age</b> → <code>grow()</code> et <code>age()</code> prennent une <b>quantité en paramètre</b>.</li>
+    <li>Les âges testés par la static method (30, 400) ne sont <b>pas</b> ceux des plantes → elle prend un âge quelconque.</li>
+    <li>Après <code>produce_shade()</code>, le compteur show de Oak reste à 1 → <code>produce_shade()</code> n'appelle pas <code>show()</code>.</li>
+    <li>Les titres <code>=== Flower</code>, <code>=== Seed</code>, <code>=== Anonymous</code> viennent du <b>main</b>, pas des constructeurs.</li>
+  </ul>
+  <h4>Pourquoi</h4>
+  <p>Ton <code>grow()</code> fait <code>*= 1.119</code> : impossible d'obtenir 23.0 et 110.0 avec un seul appel. C'est pour ça que « rien ne colle ».</p>
+</article>
+
+<!-- ============ 2 ============ -->
+<article data-id="2" data-title="Nettoyer ce qui vient de l'ex5" data-tag="héritage">
+  <h4>Quoi</h4>
+  <ul>
+    <li>Supprime les <code>print("=== Flower")</code>, <code>"=== Tree"</code>, <code>"=== Vegetable"</code> des <code>__init__</code>. Mets-les dans le main.</li>
+    <li>Aligne les formats : <code>" Color: red"</code> (espace devant), <code>" Trunk diameter: 5.0cm"</code>, <code>"... and 5.0cm wide."</code> (avec <code>:.1f</code> et le point final).</li>
+  </ul>
+  <div class="trap"><b>Piège :</b> <code>Seed</code> hérite de <code>Flower</code>. Si <code>Flower.__init__</code> affiche <code>=== Flower</code>, créer un Sunflower l'affichera aussi — alors que l'output attend <code>=== Seed</code>.</div>
+  <h4>Pourquoi</h4>
+  <p>Un constructeur sert à initialiser l'objet, pas à faire de la mise en page. Dès qu'il y a une chaîne d'héritage, un <code>print</code> dans <code>__init__</code> se déclenche pour toutes les sous-classes.</p>
+</article>
+
+<!-- ============ 3 ============ -->
+<article data-id="3" data-title="grow() et age() avec paramètre" data-tag="méthodes">
+  <h4>Quoi</h4>
+<pre><span class="k">def</span> grow(self, amount: float = 1.0) -> None:
+    self._height += amount
+    <span class="c"># + compteur de stats (étape 7)</span>
+
+<span class="k">def</span> age(self, days: int = 1) -> None:
+    self._age += days</pre>
+  <p>Ensuite : <code>rose.grow(8)</code>, <code>sunflower.grow(30)</code>, <code>sunflower.age(20)</code>.</p>
+  <h4>Pourquoi</h4>
+  <p>Une valeur par défaut garde la compatibilité avec un appel sans argument, et le paramètre permet de reproduire exactement l'output. Le sujet de l'ex2 autorisait déjà « parameters to the methods ».</p>
+</article>
+
+<!-- ============ 4 ============ -->
+<article data-id="4" data-title="La static method (ton bug)" data-tag="@staticmethod">
+  <h4>Ce qui ne va pas chez toi</h4>
+<pre><span class="k">@staticmethod</span>
+<span class="k">def</span> check_age(self) -> None:   <span class="c"># ← "self" ici n'est qu'un nom d'argument</span>
+    ...
+rose.check_age(rose)             <span class="c"># ← tu dois repasser l'objet à la main</span></pre>
+  <p>Une static method <b>ne reçoit jamais l'instance</b>. Python n'injecte rien : ton <code>self</code> est un paramètre ordinaire, d'où le <code>rose.check_age(rose)</code>. Ça marche, mais ça revient à une méthode normale déguisée.</p>
+  <h4>Ce que veut le sujet</h4>
+  <p>« checks if a specific age <b>given as a parameter</b> is older than a year » → elle prend un <b>âge (int)</b> et <b>renvoie un bool</b>. Elle ne dépend d'aucune plante.</p>
+<pre><span class="k">@staticmethod</span>
+<span class="k">def</span> is_older_than_year(age: int) -> bool:
+    <span class="k">return</span> age > 365
+
+<span class="c"># dans le main :</span>
+print(f"Is 30 days more than a year? -> {Plant.is_older_than_year(30)}")</pre>
+  <div class="trap"><b>Détails :</b> renvoie un vrai <code>bool</code> (pas la chaîne <code>"False"</code>) ; le <code>print</code> se fait dans le main ; pas d'espace avant le <code>?</code>.</div>
+  <h4>Pourquoi</h4>
+  <p>On met une fonction en static method quand elle est <i>liée au thème</i> de la classe mais n'a besoin ni de <code>self</code> ni de <code>cls</code>. On l'appelle sur la classe : <code>Plant.is_older_than_year(400)</code>.</p>
+</article>
+
+<!-- ============ 5 ============ -->
+<article data-id="5" data-title="La class method « anonymous »" data-tag="@classmethod">
+  <h4>Quoi</h4>
+<pre><span class="k">@classmethod</span>
+<span class="k">def</span> anonymous(cls) -> "Plant":
+    <span class="k">return</span> cls("Unknown plant", 0.0, 0)
+
+unknown = Plant.anonymous()</pre>
+  <h4>Pourquoi</h4>
+  <p>Une class method reçoit la <b>classe</b> (<code>cls</code>) au lieu de l'instance : c'est un « constructeur alternatif ». Avec <code>cls(...)</code> plutôt que <code>Plant(...)</code>, <code>Flower.anonymous()</code> renverrait un <code>Flower</code> — c'est ce qui la distingue d'une static method. (Pour Flower, il faudrait gérer ses arguments en plus ; pas demandé ici.)</p>
+  <p>Les guillemets dans <code>-> "Plant"</code> : la classe n'existe pas encore pendant sa propre définition, mypy accepte le nom en chaîne.</p>
+</article>
+
+<!-- ============ 6 ============ -->
+<article data-id="6" data-title="La classe imbriquée Stats" data-tag="nested + encapsulation">
+  <h4>Quoi</h4>
+  <p>Tu l'as déjà presque. À corriger : le format <code>"Stats: ..."</code> (pas d'espace avant <code>:</code>).</p>
+<pre><span class="k">class</span> Plant:
+    <span class="k">class</span> Stats:
+        <span class="k">def</span> __init__(self) -> None:
+            self._grow = 0          <span class="c"># protégé : on ne touche pas</span>
+            self._age = 0           <span class="c"># depuis l'extérieur</span>
+            self._show = 0
+
+        <span class="k">def</span> add_grow(self) -> None: ...
+        <span class="k">def</span> display(self) -> None:
+            print(f"Stats: {self._grow} grow, {self._age} age, "
+                  f"{self._show} show")
+
+    <span class="k">def</span> __init__(self, name: str, height: float, age: int) -> None:
+        ...
+        self._stats = Plant.Stats()</pre>
+  <h4>Pourquoi</h4>
+  <p>Chaque plante a <b>son propre</b> objet Stats (créé dans <code>__init__</code>), donc ses propres compteurs. Imbriquer la classe dit « Stats n'a de sens qu'à l'intérieur d'une Plant ». Les <code>_</code> + méthodes <code>add_*</code> = encapsulation, comme les setters de l'ex4.</p>
+</article>
+
+<!-- ============ 7 ============ -->
+<article data-id="7" data-title="Brancher les compteurs" data-tag="grow / age / show">
+  <h4>Quoi</h4>
+  <p>Incrémente dans les méthodes de <b>Plant</b> uniquement : <code>grow()</code>, <code>age()</code>, <code>show()</code>. Les sous-classes appellent <code>super().show()</code> → le compteur monte une seule fois, même pour Seed → Flower → Plant.</p>
+  <div class="trap"><b>Piège :</b> si tu incrémentes aussi dans <code>Flower.show()</code>, un Seed comptera 2 ou 3 shows par appel.</div>
+  <h4>Vérifie avec l'output</h4>
+  <ul>
+    <li>Rose : show → grow → bloom → show = <code>1 grow, 0 age, 2 show</code> ✔</li>
+    <li>Sunflower : show → grow → age → bloom → show = <code>1 grow, 1 age, 2 show</code> ✔</li>
+    <li>Afficher les stats ne compte pas comme un show.</li>
+  </ul>
+</article>
+
+<!-- ============ 8 ============ -->
+<article data-id="8" data-title="Tree : le compteur de shade" data-tag="hériter du nested">
+  <h4>Quoi</h4>
+  <p>Tree a besoin d'une stat en plus. Le plus propre : un <code>Stats</code> de Tree qui <b>hérite</b> de <code>Plant.Stats</code>.</p>
+<pre><span class="k">class</span> Tree(Plant):
+    <span class="k">class</span> Stats(Plant.Stats):
+        <span class="k">def</span> __init__(self) -> None:
+            super().__init__()
+            self._shade = 0
+
+        <span class="k">def</span> add_shade(self) -> None:
+            self._shade += 1
+
+        <span class="k">def</span> display(self) -> None:
+            super().display()
+            print(f" {self._shade} shade")
+
+    <span class="k">def</span> __init__(self, name: str, height: float, age: int,
+                 trunk_diameter: float) -> None:
+        super().__init__(name, height, age)
+        self._stats: Tree.Stats = Tree.Stats()   <span class="c"># remplace celui de Plant</span>
+        ...
+
+    <span class="k">def</span> produce_shade(self) -> None:
+        self._stats.add_shade()
+        print(...)</pre>
+  <div class="good"><b>Testé :</b> ce motif passe <code>mypy</code> et <code>flake8</code>. L'annotation <code>self._stats: Tree.Stats</code> sert à mypy : sans elle, il croit que <code>_stats</code> est un <code>Plant.Stats</code> et refuse <code>add_shade()</code>.</div>
+  <h4>Pourquoi</h4>
+  <p>Aucun <code>if isinstance(...)</code> nulle part : <code>display()</code> est redéfini, donc la fonction de stats (étape 10) appelle juste <code>display()</code> et Tree affiche sa ligne en plus tout seul. C'est le polymorphisme, et c'est ce que l'évaluation veut voir.</p>
+</article>
+
+<!-- ============ 9 ============ -->
+<article data-id="9" data-title="La classe Seed(Flower)" data-tag="chaîne d'héritage">
+  <h4>Quoi</h4>
+<pre><span class="k">class</span> Seed(Flower):
+    <span class="k">def</span> __init__(self, name: str, height: float, age: int,
+                 color: str) -> None:
+        super().__init__(name, height, age, color)
+        self.seeds = 0
+
+    <span class="k">def</span> bloom(self) -> None:
+        super().bloom()
+        self.seeds = 42          <span class="c"># les graines arrivent à la floraison</span>
+
+    <span class="k">def</span> show(self) -> None:
+        super().show()           <span class="c"># Plant + Flower</span>
+        print(f" Seeds: {self.seeds}")</pre>
+  <h4>Pourquoi</h4>
+  <p>« holds the number of seeds <b>once the flower has bloomed</b> » → 0 avant, une valeur après. On surcharge <code>bloom()</code> plutôt que de mettre les graines à la main dans le main. La chaîne Seed → Flower → Plant montre que <code>super()</code> remonte étage par étage.</p>
+</article>
+
+<!-- ============ 10 ============ -->
+<article data-id="10" data-title="La fonction display_stats" data-tag="hors classe">
+  <h4>Quoi</h4>
+<pre><span class="k">def</span> display_stats(plant: Plant) -> None:
+    print(f"[statistics for {plant.name}]")
+    plant.show_stats()</pre>
+  <p>Mets-la au <b>niveau du module</b>, entre les classes et le <code>if __name__ == "__main__":</code>, pas à l'intérieur du main.</p>
+  <h4>Pourquoi</h4>
+  <p>« a unique function, not part of any class, for any kind of plant » : une seule fonction, typée <code>Plant</code>, qui marche pour Flower/Tree/Seed parce qu'elles <i>sont</i> des Plant. Définie dans le bloc main, elle ne serait pas importable et l'évaluateur peut le relever.</p>
+</article>
+
+<!-- ============ 11 ============ -->
+<article data-id="11" data-title="Écrire le main dans l'ordre de l'output" data-tag="__main__">
+  <h4>Quoi</h4>
+  <p>Suis l'output ligne par ligne (clique-les à droite). Squelette :</p>
+<pre>print("=== Garden statistics ===")
+print("=== Check year-old")
+<span class="c"># 2 prints avec Plant.is_older_than_year(30) / (400)</span>
+print()
+print("=== Flower")
+rose = Flower("Rose", 15.0, 10, "red")
+rose.show(); display_stats(rose)
+print("[asking the rose to grow and bloom]")
+rose.grow(8); rose.bloom(); rose.show(); display_stats(rose)
+print()
+<span class="c"># === Tree  : Oak 200, 365, 5 → show, stats, produce_shade, stats</span>
+<span class="c"># === Seed  : Sunflower 80, 45, yellow → show, grow(30), age(20), bloom, show, stats</span>
+<span class="c"># === Anonymous : Plant.anonymous() → show, stats</span></pre>
+</article>
+
+<!-- ============ 12 ============ -->
+<article data-id="12" data-title="Vérifier : diff, flake8, mypy" data-tag="avant de push">
+  <h4>Quoi</h4>
+<pre>python3 ft_garden_analytics.py > mine.txt
+<span class="c"># copie l'output du sujet dans expected.txt</span>
+diff mine.txt expected.txt
+flake8 ft_garden_analytics.py
+mypy ft_garden_analytics.py</pre>
+  <h4>Pourquoi</h4>
+  <p><code>diff</code> repère les espaces et la ponctuation qu'on ne voit pas à l'œil. flake8 et mypy sont exigés par le sujet : toutes les méthodes doivent avoir des type hints, <code>-> None</code> compris.</p>
+  <h4>Questions probables en évaluation</h4>
+  <ul>
+    <li>Différence static / class / méthode d'instance ? (rien / <code>cls</code> / <code>self</code>)</li>
+    <li>Pourquoi <code>cls(...)</code> et pas <code>Plant(...)</code> dans anonymous ?</li>
+    <li>Comment Tree affiche son shade sans <code>if</code> dans display_stats ?</li>
+    <li>Pourquoi le compteur show n'augmente qu'une fois pour un Seed ?</li>
+  </ul>
+</article>
+</template>
+
+<script>
+const OUT = [
+  ["=== Garden statistics ===", [11]], ["=== Check year-old", [11]],
+  ["Is 30 days more than a year? -> False", [4]], ["Is 400 days more than a year? -> True", [4]],
+  ["", []],
+  ["=== Flower", [2, 11]], ["Rose: 15.0cm, 10 days old", [2]], [" Color: red", [2]], [" Rose has not bloomed yet", [2]],
+  ["[statistics for Rose]", [10]], ["Stats: 0 grow, 0 age, 1 show", [6, 7]],
+  ["[asking the rose to grow and bloom]", [11]],
+  ["Rose: 23.0cm, 10 days old", [1, 3]], [" Color: red", [2]], [" Rose is blooming beautifully!", [2]],
+  ["[statistics for Rose]", [10]], ["Stats: 1 grow, 0 age, 2 show", [6, 7]],
+  ["", []],
+  ["=== Tree", [2, 11]], ["Oak: 200.0cm, 365 days old", [2]], [" Trunk diameter: 5.0cm", [2]],
+  ["[statistics for Oak]", [10]], ["Stats: 0 grow, 0 age, 1 show", [6, 7]], [" 0 shade", [8]],
+  ["[asking the oak to produce shade]", [11]],
+  ["Tree Oak now produces a shade of 200.0cm long and 5.0cm wide.", [2, 8]],
+  ["[statistics for Oak]", [10]], ["Stats: 0 grow, 0 age, 1 show", [1, 7]], [" 1 shade", [8]],
+  ["", []],
+  ["=== Seed", [2, 11]], ["Sunflower: 80.0cm, 45 days old", [9]], [" Color: yellow", [9]],
+  [" Sunflower has not bloomed yet", [9]], [" Seeds: 0", [9]],
+  ["[make sunflower grow, age and bloom]", [11]],
+  ["Sunflower: 110.0cm, 65 days old", [1, 3]], [" Color: yellow", [9]],
+  [" Sunflower is blooming beautifully!", [9]], [" Seeds: 42", [9]],
+  ["[statistics for Sunflower]", [10]], ["Stats: 1 grow, 1 age, 2 show", [7]],
+  ["", []],
+  ["=== Anonymous", [11]], ["Unknown plant: 0.0cm, 0 days old", [5]],
+  ["[statistics for Unknown plant]", [10]], ["Stats: 0 grow, 0 age, 1 show", [5, 7]],
+];
+
+const KEY = "ex6-plan-done";
+const done = new Set(JSON.parse(localStorage.getItem(KEY) || "[]"));
+const stepsEl = document.getElementById("steps"), outEl = document.getElementById("out");
+const tpl = document.getElementById("tpl").content;
+let active = null;
+
+tpl.querySelectorAll("article").forEach(a => {
+  const id = +a.dataset.id;
+  const el = document.createElement("div");
+  el.className = "step"; el.id = "s" + id;
+  el.innerHTML = `<div class="head"><span class="num">${id}</span><h3>${a.dataset.title}</h3>
+    <span class="tag">${a.dataset.tag}</span><span class="chev">›</span></div>
+    <div class="body">${a.innerHTML}<label class="check"><input type="checkbox"> fait</label></div>`;
+  const cb = el.querySelector("input");
+  cb.checked = done.has(id); el.classList.toggle("done", cb.checked);
+  cb.onchange = () => { cb.checked ? done.add(id) : done.delete(id); el.classList.toggle("done", cb.checked); save(); };
+  el.querySelector(".head").onclick = () => select(id, !el.classList.contains("open"));
+  stepsEl.appendChild(el);
+});
+
+OUT.forEach(([txt, ids]) => {
+  const d = document.createElement("div");
+  d.textContent = txt || " "; d.dataset.ids = ids.join(",");
+  if (ids.length) d.onclick = () => { select(ids[ids.length - 1], true); document.getElementById("s" + ids[ids.length - 1]).scrollIntoView({ behavior: "smooth", block: "start" }); };
+  outEl.appendChild(d);
+});
+
+function select(id, open) {
+  document.querySelectorAll(".step").forEach(s => s.classList.remove("active"));
+  const el = document.getElementById("s" + id);
+  el.classList.toggle("open", open);
+  active = open ? id : null;
+  if (open) el.classList.add("active");
+  outEl.classList.toggle("filter", !!active);
+  let n = 0;
+  outEl.querySelectorAll("div").forEach(d => {
+    const hit = active && d.dataset.ids.split(",").includes(String(active));
+    d.classList.toggle("hl", !!hit); if (hit) n++;
+  });
+  document.getElementById("filt").textContent = active ? `étape ${active} · ${n} ligne${n > 1 ? "s" : ""}` : "";
+}
+
+function save() {
+  localStorage.setItem(KEY, JSON.stringify([...done]));
+  const total = document.querySelectorAll(".step").length;
+  document.getElementById("bar").style.width = (done.size / total * 100) + "%";
+  document.getElementById("count").textContent = `${done.size} / ${total} étapes faites`;
+}
+save();
+</script>
+</body>
+</html>
