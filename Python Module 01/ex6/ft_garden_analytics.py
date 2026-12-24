@@ -24,7 +24,11 @@ class Plant:
         self._age = age
         self._stats = self.Stats()
 
-    def __repr__(self) -> str:
+    @staticmethod
+    def check_age(given_age: int) -> bool:
+        return given_age > 365
+
+    def __str__(self) -> str:
         return (f"{self.name}: {self._height:.1f}cm, "
                 f"{self._age} days old")
 
@@ -38,10 +42,6 @@ class Plant:
     def grow(self, quantity: int = 1) -> None:
         self._stats.add_grow()
         self._height += quantity
-
-    @staticmethod
-    def check_age(given_age: int) -> bool:
-        return given_age > 365
 
     def age(self, quantity: int = 1) -> None:
         self._stats.add_age()
@@ -69,6 +69,10 @@ class Plant:
     def get_age(self) -> None:
         print(f"{self.name}: Current age: {self._age} days old")
 
+    @classmethod
+    def anonymous(cls) -> "Plant":
+        return cls("Unkown Plant", 0, 0)
+
 
 class Flower(Plant):
     def __init__(self, name: str, height: float, age: int, color: str):
@@ -83,6 +87,20 @@ class Flower(Plant):
 
     def bloom(self) -> None:
         self.bloomed = "is blooming beautifully!"
+
+
+class Seed(Flower):
+    def __init__(self, name: str, height: float, age: int, color: str):
+        super().__init__(name, height, age, color)
+        self._seeds = 0
+
+    def bloom(self) -> None:
+        super().bloom()
+        self._seeds += 42
+
+    def show(self) -> None:
+        super().show()
+        print(f" Seeds: {self._seeds}")
 
 
 class Tree(Plant):
@@ -171,16 +189,18 @@ if __name__ == "__main__":
     print()
 
     print("=== Seed")
+    sunflower = Seed("Sunflower", 80, 45, "yellow")
+    sunflower.show()
+    print("[make sunflower grow, age and bloom]")
+    sunflower.age(20)
+    sunflower.grow(30)
+    sunflower.bloom()
+    sunflower.show()
+    display_stats(sunflower)
 
     print()
 
     print("=== Anonymous")
-
-
-    tomato = Vegetable("Tomato", 5, 10, "April", 0)
-    tomato.show()
-    print("[make tomato grow and age for 20 days]")
-    for i in range(1, 21):
-        tomato.age(1)
-        tomato.grow(2)
-    tomato.show()
+    unknown = Plant.anonymous()
+    unknown.show()
+    display_stats(unknown)
