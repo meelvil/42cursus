@@ -1,18 +1,24 @@
 def input_temperature(temp_str) -> int:
     print(f"Input data is '{temp_str}'")
-    try:
-        temperature = int(temp_str)
-        print(f"Temperature is now {temperature}°C")
-        return temperature
-    except ValueError as e:
-        print(f"Caught input_temperature error: {e}")
-        return 0
+
+    temperature = int(temp_str)
+
+    print(f"Temperature is now {temperature}°C")
+    return temperature
 
 
 def test_temperature() -> None:
-    input_temperature("25")
+    try:
+        input_temperature("25")
+    except ValueError as err:
+        print(f"Caught input_temperature error: {err}")
+
     print()
-    input_temperature("abc")
+
+    try:
+        input_temperature("abc")
+    except ValueError as err:
+        print(f"Caught input_temperature error: {err}")
 
 
 if __name__ == "__main__":
